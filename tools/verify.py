@@ -11,7 +11,7 @@ objs={}
 for oid,body in re.findall(r'<object id="(\d+)"[^>]*>\s*<components>(.*?)</components>',main,re.S):
     objs[int(oid)]=[(p,int(c)) for p,c in re.findall(r'p:path="([^"]*)" objectid="(\d+)"',body)]
 plates=re.findall(r'plater_id" value="(\d+)".*?object_id" value="(\d+)"',ms,re.S)
-FIL=pickle.load(open('parts.pkl','rb'))['FIL']
+FIL=pickle.load(open('parts2.pkl','rb'))['FIL']
 res={}
 for plate,oid in plates:
     oid=int(oid); tx=items[oid]; groups=collections.defaultdict(list); zr=collections.defaultdict(lambda:[1e9,-1e9])
