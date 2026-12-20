@@ -3,6 +3,9 @@ import numpy as np, pickle, manifold3d as mf, trimesh, sys, os
 from shapely.geometry import Polygon, Point, MultiPolygon, box
 from shapely.ops import unary_union
 sys.path.insert(0,'tools'); import base as BASE
+S=BASE.S                      # branch 'big': model enlarged S times (shape sizes scale, process values stay absolute)
+# shoe colour line (Bubu): 3.10 at S=1; scaled: just above the layer boundary nearest to 3.10*S
+ZSH=3.10 if S==1 else round(0.2+0.16*round((3.10*S-0.2)/0.16)+0.02,2)
 D=pickle.load(open(os.environ.get('BASEP','parts2.pkl'),'rb'))
 STEPS=os.environ.get('STEPS','all')
 OPT_IN={'roof','ridge'}   # gable channel roof + rail ridge: tried in v5.6/v5.6.1, kept OFF by request (plain dovetail, flat ceiling)
@@ -70,15 +73,20 @@ if on('tips'):
     for p in D[n]:
         if p['paint'] is not None or not (p['name'].startswith('Day_den') or p['name'].startswith('Bong_den')): continue
         m=M(p['V'],p['T']); g=polys(m,ZC)
-        tip=[q for q in geoms(g) if abs(q.centroid.x)>20]
+        tip=[q for q in geoms(g) if abs(q.centroid.x)>20*S]
         if not tip: continue
-        cut=mf.Manifold.cube((80,80,ZC+0.0)).translate((-40,-40,0))      # lower slab
-        sel=unary_union([q.buffer(1.0) for q in tip])
-        slab=extrude(sel,-0.01,ZC)                                        # only near the tips
-        keep=m-(slab)
-        stem=extrude(unary_union(tip),0,ZC+0.02)
-        m2=keep+stem; p['V'],p['T']=VT(m2)
-        log.append(f'tips {p["name"]}: stems area {[round(q.area,2) for q in tip]} min width ok={all(not q.buffer(-0.4).is_empty for q in tip)}')
+        # a tip that only grazes the plate (section < 0.45 mm2 at ZC) takes its stem from the lowest height where
+        # the section is at least 0.45 mm2 (scaled model: the left wire end sat 0.01 mm2 on the plate)
+        keep=m; stems=[]
+        for q in tip:
+            z=ZC
+            while q.area<0.45 and z<1.5:
+                z=round(z+0.05,3); c=[r for r in geoms(polys(m,z)) if abs(r.centroid.x)>20*S and r.distance(q.centroid)<1.5]
+                if c: q=max(c,key=lambda r:r.area)
+            keep=keep-extrude(q.buffer(1.0),-0.01,z)                      # only near the tips
+            stems.append(extrude(q,0,z+0.02)); log.append(f'tips {p["name"]}: stem from z {z:.2f}, area {q.area:.2f}')
+        m2=keep+mf.Manifold.batch_boolean(stems,mf.OpType.Add) if len(stems)>1 else keep+stems[0]; p['V'],p['T']=VT(m2)
+        
 # ---------- F2b: printing pad with breakaway tabs ----------
 GAP,PAD_T,TAB_T=0.5,0.52,0.52
 if on('pad'):
@@ -93,7 +101,8 @@ if on('pad'):
         tips=list(geoms(unary_union(tips)))
         low=unary_union([polys(M(p['V'],p['T']),z) for p in D[n] for z in (0.1,0.4,0.7,1.0)])
         R=unary_union([unary_union(fp).convex_hull.buffer(7.0,16)]+[t.buffer(3.5,16) for t in tips])
-        slots=[box(f['x']-2.6,f['y0']-0.3,f['x']+2.6,f['back_max']+4.0) for f in feet]
+        SW=BASE.DT_WT+0.6   # 2.6 at S=1: channel mouth half width + margin
+        slots=[box(f['x']-SW,f['y0']-0.3,f['x']+SW,f['back_max']+4.0) for f in feet]
         keepout=unary_union([q.convex_hull.buffer(GAP,16) for q in fp]+[t.buffer(GAP,16) for t in tips]+[s.buffer(GAP) for s in slots]+[low.buffer(GAP,16)])
         pad=R.difference(keepout).buffer(-0.5,16).buffer(0.5,16)
         # tabs: narrow (0.6) where they touch the part, wide (1.2) in the pad
@@ -120,7 +129,7 @@ if on('pad'):
             while len(pick)<k and len(pick)<len(cand):
                 d=[min(np.linalg.norm(c-pc) for pc,_ in pick) for c,_ in cand]; pick.append(cand[int(np.argmax(d))])
             tabs.extend(q_ for _,q_ in pick)
-        av=unary_union([box(f['x']-2.6,f['back_min']-1.0,f['x']+2.6,f['back_max']+4.0) for f in feet])
+        av=unary_union([box(f['x']-SW,f['back_min']-1.0,f['x']+SW,f['back_max']+4.0) for f in feet])
         for q in fp: add_tabs(q,6,0.6,1.2,av)
         for q in tips: add_tabs(q,2,0.5,1.0,None)
         T_=unary_union(tabs)
@@ -129,18 +138,22 @@ if on('pad'):
         D[n].append(dict(name='Tam_lot_in (bo sau khi in)',ext=ext,V=V,T=T,paint=None))
         log.append(f'pad {n}: pad area {pad.area:.0f} mm2, {len(tabs)} tabs, feet first-layer {sum(q.area for q in fp):.1f} mm2, tips {[round(t.area,2) for t in tips]}')
 # ---------- F4: belt top one layer lower so black is not in the nozzle at the 13.80 pause ----------
-if on('belt'):
+BELT_Z=float(os.environ.get('BELT_Z','13.46' if S==1 else 'nan'))   # scaled model: set from tools/sched.py
+if on('belt') and BELT_Z==BELT_Z:
     for p in D['dudu']:
         if p['name'].startswith('That_lung'):
             m=M(p['V'],p['T']); z0=m.bounding_box()[5]
-            m=m.trim_by_plane((0,0,-1),-13.46); p['V'],p['T']=VT(m)
+            m=m.trim_by_plane((0,0,-1),-BELT_Z); p['V'],p['T']=VT(m)
             log.append(f'belt dudu: top {z0:.2f} -> {m.bounding_box()[5]:.2f}')
 # ---------- F5: smooth support-free 50deg fill under Bubu's fur trim + inside the C-pocket at the hat rim ----------
 if on('fill'):
     from vfill import vfill
     n='bubu'; Ms=[M(p['V'],p['T']) for p in D[n] if not p['name'].startswith(('Tam_lot','Lap_'))]
     roofs=[M(p['V'],p['T']) for p in D[n] if p['name'].startswith(('Vien_long_mu','Mu_om_dau'))]
+    if S!=1:   # scaled model: build the fill at 1x with exactly the main settings, then scale it up (same shape, same quality)
+        Ms=[m.scale((1/S,1/S,1/S)) for m in Ms]; roofs=[m.scale((1/S,1/S,1/S)) for m in roofs]
     F=vfill(Ms,roofs,36.4,49.5,dx=0.05,slope=1.2,sigma=1.0,ovl=0.0)
+    if S!=1: F=F.scale((S,S,S))
     V,T=VT(F); lst=[p for p in D[n] if not p['name'].startswith('Lap_')]
     lst.insert(len(lst)-1,dict(name='Lap_vien_mu (do vien long, trang)',ext=1,V=V,T=T,paint=None)); D[n][:]=lst
     log.append(f'fill bubu trim: vol {F.volume():.0f} mm3, z {V[:,2].min():.2f}-{V[:,2].max():.2f}, {len(T)} tris')
@@ -154,7 +167,7 @@ if on('cavity'):
         C=np.vstack([p['V'][p['T']].mean(1) for p in src]); E=np.concatenate([np.full(len(p['T']),p['ext']) if p['paint'] is None else np.where(p['paint']==0,p['ext'],p['paint']) for p in src])
         tree=cKDTree(C); k=0
         for s in tm.split(only_watertight=False):
-            if s.volume>-10.0: continue   # small voids (antler tubes) are harmless; filling them risks visible specks
+            if s.volume>-10.0*S**3: continue   # small voids (antler tubes) are harmless; filling them risks visible specks
             cv=np.asarray(s.vertices); cf=np.asarray(s.faces)[:,::-1]
             _,ii=tree.query(cv); ext=int(np.bincount(E[ii]).argmax())
             ct=trimesh.Trimesh(cv,cf,process=False); z0,z1=ct.bounds[0][2],ct.bounds[1][2]; slabs=[]
@@ -176,7 +189,7 @@ if on('lug'):
         loops=sorted([Polygon(e[:,[0,2]]) for e in sec.discrete],key=lambda P:P.area)
         hole=loops[0]; xc,zc=hole.centroid.coords[0]; r=(hole.area/np.pi)**0.5
         tri=Polygon([(xc-r*np.cos(np.pi/4),zc+r*np.sin(np.pi/4)),(xc,zc+r*2**0.5),(xc+r*np.cos(np.pi/4),zc+r*np.sin(np.pi/4))])
-        td=unary_union([hole.buffer(0.02,32),tri]).intersection(box(xc-5,zc-5,xc+5,zc+r+0.75))
+        td=unary_union([hole.buffer(0.02,32),tri]).intersection(box(xc-5*S,zc-5*S,xc+5*S,zc+r+0.75))
         y0,y1=tl.bounds[0][1]-1,tl.bounds[1][1]+1
         cut=extrude(td,0,y1-y0).rotate((90,0,0)).translate((0,y1,0))
         for q in D[n]:
@@ -228,7 +241,7 @@ if on('ridge'):
 # (a voxel/SDF fill was tried first: it supported the tips but left a wavy lip below the band end -> replaced)
 if on('band'):
     import band3
-    n='dudu'; F=band3.wedges(D[n],log=lambda *a: log.append(' '.join(map(str,a))))
+    n='dudu'; F=band3.wedges(D[n],HH=1.6*S,S=S,log=lambda *a: log.append(' '.join(map(str,a))))
     V,T=VT(F); lst=[p for p in D[n] if not p['name'].startswith('Lap_bang_do')]
     lst.insert(len(lst)-1,dict(name='Lap_bang_do (do dau bang do, xanh)',ext=2,V=V,T=T,paint=None)); D[n][:]=lst
     log.append(f'band dudu: wedge vol {F.volume():.2f} mm3, z {V[:,2].min():.2f}-{V[:,2].max():.2f}, comps {len(F.decompose())}')
@@ -236,12 +249,12 @@ if on('band'):
 if on('specks'):
     b=[p for p in D['bubu'] if p['name']=='Bubu_than'][0]
     from zsplit import split_z   # long cut-body triangles cross the shoe line: split them at z 3.10 so the paint can stop there
-    b['V'],b['T'],b['paint']=split_z(b['V'],b['T'],b['paint'] if b['paint'] is not None else np.zeros(len(b['T']),np.int64),3.10)
+    b['V'],b['T'],b['paint']=split_z(b['V'],b['T'],b['paint'] if b['paint'] is not None else np.zeros(len(b['T']),np.int64),ZSH)
     pa=np.where(b['paint']==0,b['ext'],b['paint']); t=b['V'][b['T']]; c=t.mean(1); zmn=t[:,:,2].min(1); zmx=t[:,:,2].max(1)
-    w2b=(pa==1)&(c[:,2]<3.10)&(c[:,2]>1.0);   # every white face under the split line -> black: the shoe top is one flat line (was zmn<2.70: left white teeth down to z 2.70)
-    b2w=((pa==3)&(zmx>3.95)&(c[:,2]<6.0))|((pa==3)&(c[:,2]>3.10)&(c[:,2]<6.0))   # shoe-top tips above the 3.10 split line
+    w2b=(pa==1)&(c[:,2]<ZSH)&(c[:,2]>1.0);   # every white face under the split line -> black: the shoe top is one flat line (was zmn<2.70: left white teeth down to z 2.70)
+    b2w=((pa==3)&(zmx>3.95*S)&(c[:,2]<6.0*S))|((pa==3)&(c[:,2]>ZSH)&(c[:,2]<6.0*S))   # shoe-top tips above the 3.10 split line
     b['paint']=b['paint'].copy(); b['paint'][w2b]=3; b['paint'][b2w]=0
-    log.append(f'specks bubu: {w2b.sum()} white->black below z3.10, {b2w.sum()} black->white above z3.85 (shoe top edge)')
+    log.append(f'specks bubu: {w2b.sum()} white->black below z{ZSH}, {b2w.sum()} black->white above z3.85 (shoe top edge)')
 # ---------- F14: error-controlled decimation (paint borders locked), deviation <= 0.02 mm ----------
 if on('decim'):
     import decim as DC
@@ -257,5 +270,5 @@ if on('decim'):
                 V2,T2,rr,e99,emx=DC.decimate_plain(p['V'],p['T'],r,tol)[:5]
             p['V'],p['T']=V2,T2
             log.append(f'decim {n} {nm[:22]}: {nt} -> {len(T2)} tris (ratio {rr:.2f}, dev99.9 {e99:.4f} max {emx:.4f} mm)')
-pickle.dump(D,open('parts3.pkl','wb'))
+pickle.dump(D,open(os.environ.get('OUT3','parts3.pkl'),'wb'))
 print('\n'.join(log))

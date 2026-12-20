@@ -1,6 +1,9 @@
-# Bubu & Dudu – móc khoá Giáng Sinh in màu (Bambu Lab P2S + AMS 2 Pro)
+# Bubu & Dudu – BẢN TO ×1,5 – tượng Giáng Sinh in màu (Bambu Lab P2S + AMS 2 Pro)
 
-Thành phẩm: **`bubu_dudu_keychain.3mf`** (project Bambu Studio, bản v5.7: thiết kế giữ nguyên như v5.6.2, chỉ tối ưu nhựa và thời gian).
+> **Đây là nhánh `big`:** cùng thiết kế với nhánh `main` (v5.7.1), **phóng to đều 1,5 lần** theo cả 3 chiều.
+> Phần thân chính của cả hai bé **lớn hơn thẻ ngân hàng** (5,4 × 8,6 cm). Muốn bản móc khoá nhỏ thì dùng nhánh `main`.
+
+Thành phẩm: **`bubu_dudu_keychain.3mf`** (project Bambu Studio, bản v5.7.1-TO: thiết kế giữ nguyên như nhánh main, phóng to ×1,5).
 Hướng dẫn chi tiết từng bước nằm trong **[`HUONG_DAN_IN_P2S.md`](HUONG_DAN_IN_P2S.md)**.
 
 ![Ảnh xem trước 2 bàn in](preview/anh_ban_in.png)
@@ -13,13 +16,34 @@ Hướng dẫn chi tiết từng bước nằm trong **[`HUONG_DAN_IN_P2S.md`](H
 
 | Bàn in | Nội dung | Số lần dừng thay cuộn |
 |---|---|---|
-| **Bàn 1** | Bubu + **2 đế đen** (đế Bubu và đế Dudu) | 1 lần (Z 19,72) |
-| **Bàn 2** | Dudu | 5 lần (Z 6,76 – 9,64 – 13,80 – 24,04 – 43,88) |
+| **Bàn 1** | Bubu + **2 đế đen** (đế Bubu và đế Dudu) | 1 lần (Z 32,20) |
+| **Bàn 2** | Dudu | 5 lần (Z 9,32 – 15,24 – 20,68 – 37,48 – 66,12) |
 
-- Bubu cao khoảng 80,8 mm, Dudu khoảng 74,4 mm (khi đã lắp lên đế).
-- Mỗi bé có **đế rời** Ø43 mm, cài vào chân bằng khoá **đuôi én côn**. Đẩy vào là tự khoá chặt, tháo ra
-  được.
-- Trên đầu có tai treo móc khoá (lỗ hình giọt nước, Ø4,5 mm).
+- Bubu cao khoảng **12,1 cm**, Dudu khoảng **11,2 cm** (khi đã lắp lên đế).
+- Mỗi bé có **đế rời** Ø64,5 mm (dày 5,25 mm), cài vào chân bằng khoá **đuôi én côn**. Đẩy vào là tự khoá
+  chặt, tháo ra được.
+- Trên đầu có tai treo (lỗ hình giọt nước, Ø6,75 mm), treo được bằng dây hoặc móc to.
+
+## Kích thước bản TO so với bản thường
+
+| | Bản thường (`main`) | **Bản TO (`big`)** |
+|---|---|---|
+| Bubu: thân chính (không tính tai treo, chỏm mũ) rộng × cao | 5,0 × 6,8 cm | **7,6 × 10,2 cm** |
+| Dudu: thân chính (không tính tai treo, gạc, dây đèn) rộng × cao | 4,3 × 5,9 cm | **6,5 × 8,9 cm** |
+| Bubu cao khi lắp đế / rộng nhất | 8,1 / 5,4 cm | **12,1 / 8,1 cm** |
+| Dudu cao khi lắp đế / rộng nhất | 7,4 / 5,0 cm | **11,2 / 7,5 cm** |
+| Bề ngang bụng Bubu / Dudu | 3,2 / 3,1 cm | **4,8 / 4,7 cm** |
+| Đế | Ø4,3 cm | **Ø6,45 cm** |
+| Thẻ ngân hàng để so | 5,4 × 8,6 cm | 5,4 × 8,6 cm |
+
+![Kích thước thật](preview/kich_thuoc_that.png)
+
+Những gì được giữ nguyên (không phóng to) vì là thông số của máy in, không phải của hình:
+- lớp in 0,16 mm (mọi mặt cắt màu, mọi lệnh dừng được tính lại cho đúng lưới lớp 0,16 mm của bản TO);
+- khe hở lắp ghép của khoá đế, khe hở tấm lót in, độ dày tấm lót (0,52 mm), cầu bẻ 0,6 mm.
+
+Nhờ vậy khoá đế vẫn khít như bản thường, chỉ dài và chắc hơn (ăn vào 12,0 mm với Bubu, 8,6 mm với Dudu,
+so với 8,0 / 5,7 mm ở bản thường).
 
 ## Những điểm BẮT BUỘC chú ý khi in
 
@@ -51,7 +75,7 @@ Hướng dẫn chi tiết từng bước nằm trong **[`HUONG_DAN_IN_P2S.md`](H
    - 3 vòng tường;
    - seam ở sau lưng.
 6. **Khi máy dừng:** rút đúng cuộn ở đúng khay theo bảng, lắp cuộn mới rồi bấm **Resume**. Máy sẽ đứng chờ
-   cho tới khi được bấm Resume. Có những lần dừng phải thay **2 khay cùng lúc** (Dudu, Z 24,04).
+   cho tới khi được bấm Resume. Có những lần dừng phải thay **2 khay cùng lúc** (Dudu, Z 37,48).
 7. **Bàn in sạch, không dính dầu tay** (lau cồn). Hai bé in đứng trên một **tấm lót mỏng** (thay cho brim),
    nên lớp đầu tiên phải bám chắc.
 8. **Sau khi in:**
@@ -59,7 +83,7 @@ Hướng dẫn chi tiết từng bước nằm trong **[`HUONG_DAN_IN_P2S.md`](H
    - gỡ support (support chỉ nằm dưới cằm, gấu áo, khoá thắt lưng, tay/dây đèn, **không chạm lên mặt**);
    - gọt nhẹ miệng rãnh ở gót giày nếu trần cầu bị võng sợi.
 9. **Lắp đế:**
-   - đặt bé lệch về phía mặt khoảng 10 mm (Bubu) hoặc 7 mm (Dudu);
+   - đặt bé lệch về phía mặt khoảng 14 mm (Bubu) hoặc 10 mm (Dudu);
    - đẩy lùi về phía lưng tới khi **chặt tay**;
    - tháo thì đẩy ngược về phía mặt.
 
@@ -70,18 +94,21 @@ xem trong Bambu Studio sau khi bấm Slice.**
 
 | | Bàn 1 – Bubu + 2 đế | Bàn 2 – Dudu |
 |---|---|---|
-| Số lần đổi màu (AMS tự đổi) | khoảng 480 | khoảng 555 |
-| Thời gian chạy in (không tính đổi màu) | khoảng 1,5–2,5 h | khoảng 1–2 h |
-| Thời gian đổi màu (45–70 giây/lần) | khoảng 6–9,5 h | khoảng 7–11 h |
-| **Tổng** | **khoảng 7,5–11,5 giờ** | **khoảng 8–12,5 giờ** |
-| Nhựa nằm trong sản phẩm | khoảng 50 g | khoảng 35 g |
-| Nhựa xả bỏ khi đổi màu | khoảng 90–210 g | khoảng 100–240 g |
+| Số lớp (0,16 mm) | 725 | 665 |
+| Số lần đổi màu (AMS tự đổi) | khoảng 720 | khoảng 835 |
+| Thời gian chạy in (không tính đổi màu) | khoảng 4,8 h | khoảng 3,3 h |
+| Thời gian đổi màu (45–70 giây/lần) | khoảng 9–14 h | khoảng 10,5–16 h |
+| **Tổng** | **khoảng 14–19 giờ** | **khoảng 14–19,5 giờ** |
+| Nhựa nằm trong sản phẩm | khoảng 150 g | khoảng 107 g |
+| Nhựa xả bỏ khi đổi màu | khoảng 135–310 g | khoảng 155–360 g |
 
-- **Hai bàn cộng lại khoảng 16–24 giờ**, tức khoảng một ngày máy chạy. Phần lớn thời gian là đổi màu, vì mặt,
-  áo, thắt lưng và dây đèn có nhiều màu trên cùng một lớp.
+- **Hai bàn cộng lại khoảng 28–38 giờ** (bản thường khoảng 16–24 giờ). Phóng to 1,5 lần thì nhựa thành
+  phẩm tăng khoảng 3,4 lần, nhưng thời gian chỉ tăng khoảng 1,6 lần, vì phần lớn thời gian vẫn là đổi màu
+  (số lớp tăng 1,5 lần nên số lần đổi màu cũng tăng khoảng 1,5 lần).
 - **Lượng nhựa xả bỏ nhiều hơn nhựa thành phẩm** (đây là đặc điểm chung của in nhiều màu với một đầu
   phun).
-  - Mỗi cuộn nên còn ít nhất khoảng 150 g, nhất là **trắng, xanh dương, nâu sáng**.
+  - Mỗi cuộn nên còn ít nhất khoảng **300 g**, nhất là **trắng, xanh dương, nâu sáng** (bản TO dùng
+    khoảng 75 g trắng + 70 g xanh cho Bubu, 70 g nâu sáng cho Dudu, chưa kể nhựa xả).
   - Bản v5.7 đã tự giảm khoảng 90 lần đổi màu (xem mục *Tối ưu nhựa* bên dưới).
   - Nếu muốn giảm thêm: vào nút *Flushing volumes* và hạ hệ số xuống khoảng 0,8. Nên in thử một mẩu trước,
     vì xả ít quá thì phần trắng in ngay sau đen hay xanh có thể bị ám màu.
@@ -89,21 +116,25 @@ xem trong Bambu Studio sau khi bấm Slice.**
 
   | Bàn | Z dừng | Sau khoảng |
   |---|---|---|
-  | Bàn 1 | 19,72 | 2–3,5 h |
-  | Bàn 2 | 6,76 | 1–1,5 h |
-  | Bàn 2 | 9,64 | 1,5–2 h |
-  | Bàn 2 | 13,80 | 2,5–3,5 h |
-  | Bàn 2 | 24,04 | 4–6 h |
-  | Bàn 2 | 43,88 | 5,5–8 h |
+  | Bàn 1 | 32,20 | 4,3–5,8 h |
+  | Bàn 2 | 9,32 | 1,3–2 h |
+  | Bàn 2 | 15,24 | 2,4–3,5 h |
+  | Bàn 2 | 20,68 | 3,8–5,5 h |
+  | Bàn 2 | 37,48 | 6,5–9,5 h |
+  | Bàn 2 | 66,12 | 9,2–13 h |
 
 - **Gợi ý lịch in:**
-  - Bàn 1 bắt đầu vào buổi chiều. Thay cuộn 1 lần sau khoảng 2–3 giờ, rồi để máy chạy qua đêm.
-  - Bàn 2 bắt đầu buổi sáng, vì cả 5 lần dừng rơi vào khoảng 8 giờ đầu.
+  - Bàn 1 bắt đầu buổi sáng. Thay cuộn 1 lần vào khoảng trưa hoặc đầu giờ chiều, rồi để máy chạy tới
+    đêm.
+  - Bàn 2 bắt đầu **thật sớm** (khoảng 6–7 giờ sáng), vì 5 lần dừng trải dài khoảng 13 giờ đầu. Lần dừng
+    cuối rơi vào khoảng chiều tối, sau đó máy chạy qua đêm.
+  - Máy đứng chờ khi dừng nên lỡ một lúc cũng không hỏng bản in, chỉ chậm hơn.
 
 ## Vì sao không in 2 bé chung 1 bàn?
 
-Đã tính thử theo từng lớp (`tools/combo.py`). Kết quả: **không in được**, và kể cả in được thì **cũng không
-nhanh hơn**.
+Đã tính thử theo từng lớp (`tools/combo.py`, số liệu dưới đây tính trên bản thường; bản TO cùng hình nên
+kết luận giữ nguyên, và một bé TO đã gần kín bàn). Kết quả: **không in được**, và kể cả in được thì **cũng
+không nhanh hơn**.
 
 1. **Không đủ khay.**
    - Nếu in chung, **78 trong 483 lớp** cần 5–6 màu **cùng lúc**:
@@ -132,10 +163,11 @@ là **giảm số lần đổi màu** mà không đổi bề ngoài:
 - **Lõi thân bị áo che được in bằng màu áo.** Trước đây, ở những lớp phần thân bị áo hay mũ che kín hoàn
   toàn, máy vẫn đổi sang màu da hay màu trắng chỉ để in lõi bên trong mà không ai nhìn thấy.
   - Nay những lớp đó được cắt thành part riêng, in bằng màu đang in ở lớp đó:
-    - Bubu: trong mũ ở Z 49–51 và 57–59;
-    - Dudu: trong áo ở Z 6,6–9 và 15–23.
-  - Kết quả: **bớt khoảng 90 lần đổi màu (-8 %)**, nhanh hơn khoảng **1,2–1,8 giờ**, bớt khoảng **20–40 g nhựa
-    xả**.
+    - Bubu: trong mũ ở Z 73–77 và 85–89;
+    - Dudu: trong áo ở Z 10–13,5 và 22–35.
+  - Kết quả (đo trên bản thường): **bớt khoảng 90 lần đổi màu (-8 %)**, nhanh hơn khoảng **1,2–1,8 giờ**,
+    bớt khoảng **20–40 g nhựa xả**. Ở bản TO, số lớp nhiều hơn 1,5 lần nên phần tiết kiệm cũng lớn hơn
+    tương ứng.
   - Đã so ảnh render trước và sau: **bên ngoài giống hệt nhau**. Có ảnh mặt cắt trong
     `preview/toi_uu_mat_cat_*.png`.
 - **Xả vào lõi đế:** hai đế đen bật sẵn *Flush into objects' infill*, nên một phần nhựa xả được in vào lõi
@@ -149,14 +181,15 @@ là **giảm số lần đổi màu** mà không đổi bề ngoài:
 
 ## Tin nhắn gửi chị (copy là dùng được)
 
-> Chị ơi, em gửi file in móc khoá Bubu & Dudu cho máy P2S nhà mình nha 🎄
-> File là `bubu_dudu_keychain.3mf`, mở bằng Bambu Studio. Chị chọn máy P2S 0.4, profile 0.16mm High
-> Quality, giữ nguyên lớp 0,16 và đủ 9 màu đúng thứ tự trong file.
+> Chị ơi, em gửi file in tượng Bubu & Dudu **bản to** (cao khoảng 12 cm, to hơn thẻ ATM) cho máy P2S nhà mình nha 🎄
+> Chị đọc `README.md` rồi `HUONG_DAN_IN_P2S.md` (nhánh `big`), file in là `bubu_dudu_keychain.3mf`, mở bằng
+> Bambu Studio. Chị chọn máy P2S 0.4, profile 0.16mm High Quality, giữ nguyên lớp 0,16 và đủ 9 màu đúng
+> thứ tự trong file.
 > Có 2 bàn: bàn 1 là Bubu + 2 cái đế đen, bàn 2 là Dudu. Vì AMS chỉ có 4 khay nên máy sẽ tự dừng để chị thay
 > cuộn: bàn 1 dừng 1 lần, bàn 2 dừng 5 lần. Bảng thay khay nào, cuộn gì em ghi trong file
 > HUONG_DAN_IN_P2S.md, chị thay xong bấm Resume là được.
-> Mỗi bàn chạy khoảng 8–12 tiếng (đổi màu nhiều nên lâu), xả bỏ khá nhiều nhựa, mỗi cuộn nên còn
-> khoảng 150 g. Bàn 2 nên in từ sáng vì mấy lần dừng nằm trong khoảng 8 tiếng đầu.
+> Mỗi bàn chạy khoảng 14–19 tiếng (đổi màu nhiều nên lâu), xả bỏ khá nhiều nhựa, mỗi cuộn nên còn
+> khoảng 300 g. Bàn 2 nên bắt đầu thật sớm vì mấy lần dừng nằm trong khoảng 13 tiếng đầu.
 > In xong chị bẻ tấm lót mỏng dưới chân, gỡ support, rồi đặt bé lên đế lệch về phía mặt một chút và đẩy lùi
 > về sau tới khi chặt tay là khoá. Cảm ơn chị nhiều ❤️
 
@@ -166,7 +199,7 @@ là **giảm số lần đổi màu** mà không đổi bề ngoài:
 |---|---|
 | `bubu_dudu_keychain.3mf` | File in (2 bàn, 9 filament, lệnh dừng đặt sẵn) |
 | `HUONG_DAN_IN_P2S.md` | Hướng dẫn in, gán khay AMS, thay cuộn, lắp đế |
-| `preview/` | Ảnh render từ chính file 3MF: mọi góc, cận cảnh, mặt cắt khoá đế, ảnh QC |
-| `preview/kich_thuoc_that_A4.pdf` | Bảng so kích thước thật với thước, thẻ ATM, pin AA. In A4 nằm ngang, chọn tỉ lệ 100 % |
+| `preview/` | Ảnh render từ chính file 3MF bản TO: mọi góc (`*_front/left/…`, `sheet_*_goc`), cận cảnh (`*_cu_*`), ảnh bàn in. Các ảnh `qc_*`, `sheet_*_closeup`, `sheet_de_thao_lap`, `lop_dau_tien`, `so_sanh_voi_anh_mau`, `toi_uu_*`, `vien_giay_truoc_sau` là của bản thường; bản TO giống hệt về hình, chỉ to hơn |
+| `preview/kich_thuoc_that_A4.pdf` | Bảng so kích thước thật bản TO với thước và thẻ ngân hàng. In A4 nằm ngang, chọn tỉ lệ 100 % |
 | `Ref/` | File gốc dùng để lấy màu và hình |
-| `tools/` | Mã nguồn dựng file và các script kiểm tra (`fix56.py`, `hidecol.py`, `audit*.py`, `timeest.py`, `combo.py`, …) |
+| `tools/` | Mã nguồn dựng file và các script kiểm tra (`fix56.py`, `hidecol.py`, `audit*.py`, `timeest.py`, `combo.py`, …). Bản TO: `big_run.sh` rồi `big_post.sh` (`SCALE=1.5`, `BELT_Z=20.35`); `sched.py` tự tính lại lịch dừng từ từng lớp, `toptrim.py` cắt chóp vụn 1 lớp |

@@ -1,4 +1,23 @@
-# Hướng dẫn in Bubu & Dudu trên Bambu Lab P2S + 1 AMS 2 Pro (4 khay)
+# Hướng dẫn in Bubu & Dudu BẢN TO ×1,5 trên Bambu Lab P2S + 1 AMS 2 Pro (4 khay)
+
+> **Nhánh `big`:** cùng thiết kế với nhánh `main`, phóng to đều **1,5 lần**. Bubu cao khoảng **12,1 cm**,
+> Dudu khoảng **11,2 cm** khi lắp đế; thân chính của cả hai lớn hơn thẻ ngân hàng.
+> **Các số đo nêu trong phần lịch sử chỉnh sửa (v4–v5.7) là của bản thường.** Ở bản TO, mọi kích thước hình
+> nhân 1,5 (ví dụ: đế Ø64,5 mm, lỗ treo Ø6,75 mm, ray khoá cao 2,4 mm, trần rãnh bắc cầu khoảng 6,6 mm).
+> Những thông số của máy in thì **giữ nguyên**: lớp 0,16 mm, khe hở khoá đế, tấm lót 0,52 mm, cầu bẻ 0,6 mm.
+> Các mục 2, 3, 5 và 6 bên dưới đã ghi số của bản TO.
+>
+> Bản TO được kiểm tra lại toàn bộ như bản thường:
+> - 41 part kín nước, 0 lỗi lưới; nằm gọn trong bàn in;
+> - mô phỏng từng lớp: tối đa 4 màu mỗi lớp, màu cần dùng luôn có sẵn trong khay;
+> - không điểm support nào chạm lên phần tô màu mặt;
+> - khoá đế khít như bản thường.
+>
+> Hai chỗ được chỉnh riêng cho bản TO:
+> - thắt lưng Dudu hạ 0,1 mm, để lần dừng Z 20,68 có đủ 2 lớp an toàn;
+> - chóp bóng đèn vàng của Dudu được cắt phẳng 0,1 mm (bỏ 1 lớp vụn chỉ 0,02 mm³), để không phải
+>   đổi màu thêm.
+
 
 File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
 
@@ -67,8 +86,8 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
     `preview/vien_giay_truoc_sau.png`.
 - **Bàn in 1 = Bubu + 2 đế đen** (`De_Bubu`, `De_Dudu`), **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để
   đổi cuộn đã đặt sẵn ở đúng lớp.
-- Hai bé in **đứng trên hai bàn chân**, trên tấm lót in. Chiều cao khi lắp lên đế: Bubu khoảng
-  80,8 mm, Dudu khoảng 74,4 mm.
+- Hai bé in **đứng trên hai bàn chân**, trên tấm lót in. Chiều cao khi lắp lên đế (bản TO): Bubu khoảng
+  121 mm, Dudu khoảng 112 mm.
 - Cài đặt riêng đã lưu trong từng object (Bambu Studio tự áp dụng):
   - **Hai bé:** lớp 0,16 mm, 3 vòng tường, infill 15 %, support **tree (auto)** với góc 30°, không
     support dưới cầu (bridge), seam ở sau lưng, không brim.
@@ -110,7 +129,7 @@ Gán khay AMS khi bấm *Print plate*:
 | Khay 4 | **Vàng** | F4 **và** F5 (gán cả hai vào khay 4) |
 
 - Hai đế đen in bằng khay 3 (Đen) ngay từ đầu và xong trước khi máy dừng.
-- **Dừng ở Z = 19,72 mm**: rút cuộn Vàng ra khỏi khay 4, lắp cuộn **Hồng** vào rồi bấm Resume.
+- **Dừng ở Z = 32,20 mm**: rút cuộn Vàng ra khỏi khay 4, lắp cuộn **Hồng** vào rồi bấm Resume.
   Lúc dừng máy không dùng khay 4, nên rút cuộn ra an toàn.
 
 ## 3. Bàn in 2 – Dudu (dừng 5 lần)
@@ -126,15 +145,17 @@ Các lần dừng (máy tự dừng, thay cuộn rồi bấm Resume):
 
 | Z (mm) | Thay cuộn |
 |---|---|
-| 6,76 | Khay 3: Vàng → **Trắng** (gấu áo; bóng vàng đã in xong) |
-| 9,64 | Khay 3: Trắng → **Đen** (thắt lưng) |
-| 13,80 | Khay 3: Đen → **Trắng** (cổ tay áo, nút, cổ áo, bóng đèn trắng) |
-| 24,04 | Khay 3: Trắng → **Đen** (mắt, miệng, móc khóa) **và** Khay 4: Xanh lá → **Cam** (má). Thay cả hai rồi mới Resume |
-| 43,88 | Khay 4: Cam → **Nâu đậm** (gạc, lòng tai) |
+| 9,32 | Khay 3: Vàng → **Trắng** (gấu áo; bóng vàng đã in xong) |
+| 15,24 | Khay 3: Trắng → **Đen** (thắt lưng) |
+| 20,68 | Khay 3: Đen → **Trắng** (cổ tay áo, nút, cổ áo, bóng đèn trắng) |
+| 37,48 | Khay 3: Trắng → **Đen** (mắt, miệng, móc khóa) **và** Khay 4: Xanh lá → **Cam** (má). Thay cả hai rồi mới Resume |
+| 66,12 | Khay 4: Cam → **Nâu đậm** (gạc, lòng tai) |
 
-Đã mô phỏng từng lớp: mỗi lớp cần tối đa 4 màu và màu cần dùng luôn có sẵn trong khay.
+Đã mô phỏng từng lớp: mỗi lớp cần tối đa 4 màu và màu cần dùng luôn có sẵn trong khay. Lệnh dừng của bản
+TO được tính lại tự động từ từng lớp (`tools/sched.py`): mỗi lệnh dừng đặt ở giữa khoảng an toàn (khoảng
+mà cuộn cũ đã dùng xong và cuộn mới chưa cần tới).
 
-**Màu bóng đèn với 4 khay:** bóng ở hai đầu dây rủ thấp (in xong trước lần dừng 6,76 mm) in **vàng** (khay 3 bắt
+**Màu bóng đèn với 4 khay:** bóng ở hai đầu dây rủ thấp (in xong trước lần dừng 9,32 mm) in **vàng** (khay 3 bắt
 đầu bằng cuộn vàng), bóng ở ngực/vai in **trắng**, bóng nằm trên thắt lưng đen in **xanh dương**.
 Ở độ cao thắt lưng, máy đã dùng đủ 4 màu (nâu, xanh, đen, xanh lá), nên:
 - khóa thắt lưng của Dudu in **nâu sáng** (giống khóa đồng, nổi rõ trên thắt lưng đen);
@@ -169,33 +190,33 @@ Sau khi in, nhìn vào miệng rãnh ở gót giày: nếu trần cầu có sợ
 rồi mới lắp.
 
 1. Xoay bé **cùng hướng với đế**: mặt bé quay về phía đầu hẹp của ray.
-2. Đặt bé lên đế **lệch về phía trước (phía mặt) khoảng 10 mm (Bubu) / 7 mm (Dudu)**, sao cho gót giày nằm
+2. Đặt bé lên đế **lệch về phía trước (phía mặt) khoảng 14 mm (Bubu) / 10 mm (Dudu)**, sao cho gót giày nằm
    ngay trước đầu ray và miệng rãnh (mở ở gót) thẳng hàng với ray.
 3. **Đẩy bé lùi về phía sau (phía lưng)**: ray trượt vào rãnh. Đẩy tới khi **chặt tay**; lúc này bé đã khoá
    cứng, không nhấc lên hay nghiêng đổ được.
 4. **Tháo:** giữ đế, **đẩy bé về phía trước (phía mặt)** cho ray trượt ra, rồi nhấc lên.
 
 Mô phỏng độ khít (`tools/audit_lock.py`):
-- In đúng kích thước: bé vào hết 8,0 mm ray (Bubu) / 5,7 mm (Dudu) và chạm chặn.
+- In đúng kích thước: bé vào hết 12,0 mm ray (Bubu) / 8,6 mm (Dudu) và chạm chặn.
 - In chật hơn 0,1 mm mỗi bên: bé vẫn khoá chặt, chỉ dừng sớm hơn khoảng 0,9 mm.
 
 Nếu quá chặt, chà nhẹ hai bên ray bằng giấy nhám 400.
 
 Dây đèn của Dudu: hai đầu dây có chân phẳng chạm bàn in (để không treo lơ lửng khi in). Khi lắp lên đế,
-hai đầu dây nằm ngoài mép đế, cách mặt bàn khoảng 3,5 mm, không chạm đế.
+hai đầu dây nằm ngoài mép đế, cách mặt bàn khoảng 5 mm, không chạm đế.
 
 ## 6. Mẹo
 
 - Lúc máy đang dừng, khay cần đổi không nạp filament vào đầu in nên có thể rút cuộn ra.
   Nếu dùng cuộn không có RFID, hãy chọn lại loại PLA và màu cho khay đó trên màn hình máy.
 - **Thời gian và nhựa (ước lượng, xem số chính xác trong Bambu Studio sau khi Slice):**
-  - Bàn 1 (Bubu + 2 đế): khoảng 480 lần đổi màu, tổng khoảng 7,5–11,5 giờ, nhựa thành phẩm khoảng 50 g,
-    nhựa xả bỏ khoảng 90–210 g. Dừng thay cuộn sau khoảng 2–3,5 giờ.
-  - Bàn 2 (Dudu): khoảng 555 lần đổi màu, tổng khoảng 8–12,5 giờ, nhựa thành phẩm khoảng 35 g, nhựa xả bỏ
-    khoảng 100–240 g. Năm lần dừng rơi vào khoảng 1–1,5 h, 1,5–2 h, 2,5–3,5 h, 4–6 h và 5,5–8 h sau khi bắt
-    đầu, nên in bàn 2 từ buổi sáng.
+  - Bàn 1 (Bubu + 2 đế): khoảng 720 lần đổi màu, tổng khoảng 14–19 giờ, nhựa thành phẩm khoảng 150 g,
+    nhựa xả bỏ khoảng 135–310 g. Dừng thay cuộn sau khoảng 4,3–5,8 giờ.
+  - Bàn 2 (Dudu): khoảng 835 lần đổi màu, tổng khoảng 14–19,5 giờ, nhựa thành phẩm khoảng 107 g, nhựa xả
+    bỏ khoảng 155–360 g. Năm lần dừng rơi vào khoảng 1,3–2 h, 2,4–3,5 h, 3,8–5,5 h, 6,5–9,5 h và 9,2–13 h sau
+    khi bắt đầu, nên in bàn 2 từ thật sớm.
   - Vì sao không gộp 2 bé vào một bàn: xem mục *Vì sao không in 2 bé chung 1 bàn?* trong `README.md`
     (thiếu khay ở 78 lớp, và gộp còn đổi màu nhiều hơn khoảng 9 %).
-  - Mỗi cuộn nên còn ít nhất khoảng 150 g, nhất là trắng, xanh dương và nâu sáng.
+  - Mỗi cuộn nên còn ít nhất khoảng 300 g, nhất là trắng, xanh dương và nâu sáng.
 - Ảnh xem trước nằm trong thư mục `preview/` (ảnh render từ chính file 3MF, mọi góc).
 - Mã nguồn tạo file nằm trong thư mục `tools/` (đọc màu từ các file Ref, làm sạch thân, may trang phục theo thân, dựng project Bambu, mô phỏng từng lớp, các bước sửa lỗi v5.6 `fix56.py`, `vfill.py`, `band3.py`, `decim.py` và các script kiểm tra `audit*.py`, `rb_check.py`).

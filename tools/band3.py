@@ -2,7 +2,7 @@
 import pickle,numpy as np,manifold3d as mf,os
 from shapely.geometry import Polygon,box
 def M(V,T): return mf.Manifold(mf.Mesh(vert_properties=np.ascontiguousarray(V,np.float32),tri_verts=np.ascontiguousarray(T,np.uint32)))
-def wedges(P, ang=48.0, HH=1.6, log=print):
+def wedges(P, ang=48.0, HH=1.6, S=1.0, log=print):
     TAN=np.tan(np.radians(ang)); W=[]
     B=M(*[(p['V'],p['T']) for p in P if p['name'].startswith('Bang_do')][0])
     U=mf.Manifold.batch_boolean([M(p['V'],p['T']) for p in P if not p['name'].startswith(('Tam_lot','Lap_','Bang_do'))],mf.OpType.Add)
@@ -11,9 +11,9 @@ def wedges(P, ang=48.0, HH=1.6, log=print):
         for c in m.slice(z).to_polygons():
             if len(c)>2: out=out.symmetric_difference(Polygon(c).buffer(0))
         return out
-    for side,clip,sgn in (('L',box(-30,-12,-19.0,2),1),('R',box(15.5,-12,30,2),-1)):
+    for side,clip,sgn in (('L',box(-30*S,-12*S,-19.0*S,2*S),1),('R',box(15.5*S,-12*S,30*S,2*S),-1)):
         # lowest z where the band tip exists
-        zs=np.arange(47.5,49.5,0.02); zb=next(z for z in zs if not sl(B,z).intersection(clip).is_empty)
+        zs=np.arange(47.5*S,49.5*S,0.02); zb=next(z for z in zs if not sl(B,z).intersection(clip).is_empty)
         pt=sl(B,zb+0.06).intersection(clip)
         pts=np.array(pt.convex_hull.exterior.coords)[:-1]
         top=np.c_[pts,np.full(len(pts),zb+0.10)]; topb=np.c_[pts,np.full(len(pts),zb-0.02)]

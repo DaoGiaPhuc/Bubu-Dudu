@@ -18,18 +18,23 @@ import numpy as np, manifold3d as mf
 from shapely.geometry import Polygon, LineString
 from shapely.ops import polylabel
 
-CUTS = dict(bubu=2.24, dudu=2.08)  # old base tops: Bubu 2.128, Dudu 2.0 -> next multiple of 0.16 above
-CUT = 2.08
+import os
+# SCALE: whole model enlarged S times (branch 'big'). Shape sizes scale with S; process values (clearances,
+# chamfer for first-layer squish, taper rate, 0.16 mm layer grid) stay absolute so the lock behaves the same.
+S = float(os.environ.get('SCALE', '1'))
+_g = lambda z: round(np.ceil(z / 0.16 - 1e-9) * 0.16, 2)          # next multiple of 0.16 at or above z
+CUTS = dict(bubu=_g(2.128 * S), dudu=_g(2.0 * S))  # old base tops: Bubu 2.128, Dudu 2.0 -> next multiple of 0.16 above
+CUT = CUTS['dudu']
 # dovetail (half widths, mm, at the back end y1 of the rail)
-DT_WB, DT_WT, DT_H = 1.25, 2.0, 1.6    # rail: 2.5 wide at the root, 4.0 at the top, 1.6 high (0.75 undercut each side)
+DT_WB, DT_WT, DT_H = 1.25 * S, 2.0 * S, _g(1.6 * S)   # rail: 2.5 wide at the root, 4.0 at the top, 1.6 high (0.75 undercut each side) at S=1
 RATE = 0.07                             # half-width taper per mm of length (rail and channel identical)
 CLR0 = 0.045                            # side clearance (per side) at the hard stop for a perfect print.
 # FDM mating parts usually come out ~0.05-0.1 mm/side tighter than drawn, so a typical print wedges
 # (zero clearance) ~0.5-1 mm before the stop; seat = (error - CLR0) / RATE
 CLR_T = 0.3                             # roof head-room above the rail
 MOUTH = 0.3                             # chamfer at the channel mouth (first-layer squish)
-WALL_F, BACK_IN = 1.3, 0.25              # front wall ahead of the stop; rail ends this far inside the foot's back
-BASE_R, BASE_T = 21.5, 3.5
+WALL_F, BACK_IN = 1.3 * S, 0.25          # front wall ahead of the stop; rail ends this far inside the foot's back
+BASE_R, BASE_T = 21.5 * S, 3.5 * S
 
 def to_manifold(V, T, fid=None):
     m = mf.Mesh(vert_properties=np.ascontiguousarray(V, np.float32), tri_verts=np.ascontiguousarray(T, np.uint32),

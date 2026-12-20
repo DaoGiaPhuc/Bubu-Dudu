@@ -47,7 +47,7 @@ def apply(D,R,log=print):
         # cut caps (flat faces on a slab plane) are new: give them no paint (= the body's own default colour,
         # which is what the slicer fills a body's interior with anyway); otherwise they would inherit a random index
         tz=V[T][:,:,2]; planes=np.array([z for s in slabs for z in s[:2]])
-        cap=(np.ptp(tz,axis=1)<1e-6)&(np.abs(tz[:,0][:,None]-planes[None]).min(1)<1e-6)
+        cap=(np.ptp(tz,axis=1)<1e-4)&(np.abs(tz[:,0][:,None]-planes[None]).min(1)<1e-4)   # float32 vertices: ~4e-6 off at z 80
         p2=p2.copy(); p2[cap]=0; log(f'hide {n}: {int(cap.sum())} cut-cap faces set to default colour')
         b['V'],b['T'],b['paint']=V,T,(p2 if b['paint'] is not None else None)
         D[n][i+1:i+1]=new

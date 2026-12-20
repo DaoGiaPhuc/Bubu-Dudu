@@ -1,6 +1,9 @@
 # Assemble final printable parts (fitted garments + clean bodies) with 1x AMS (4 slots) colour plan.
 import numpy as np, pickle
-A=pickle.load(open('assembled2.pkl','rb'))
+import os
+S=float(os.environ.get('SCALE','1'))      # branch 'big': whole model enlarged S times
+A=pickle.load(open(os.environ.get('ASM','assembled2.pkl'),'rb'))
+if S!=1: A={n:[(nm,c,np.asarray(V,np.float64)*S,T,p) for nm,c,V,T,p in ps] for n,ps in A.items()}
 FIL=[('Trắng','#F7F7F5'),('Xanh dương','#1279BC'),('Đen','#141414'),('Vàng','#F2C12E'),('Hồng','#F4B1A7'),
      ('Nâu sáng','#C37E5A'),('Xanh lá','#2F7D45'),('Cam','#E9A450'),('Nâu đậm','#6B4226')]
 IDX=dict(W=1,BL=2,K=3,Y=4,PK=5,BR=6,GR=7,OR=8,DB=9)
@@ -15,7 +18,8 @@ SCHED={1:{1:[(0,1)],2:[(0,2)],3:[(0,3)],4:[(0,4),(21.96,5)]},
        2:{1:[(0,6)],2:[(0,2)],3:[(0,4),(8.84,1),(11.72,3),(15.88,1),(26.12,3)],4:[(0,7),(26.12,8),(45.96,9)]}}
 # detachable base: the figures lose the 2.08 mm base disc, so every pause moves down by exactly 13 layers
 import sys; sys.path.insert(0,'tools'); import base as BASE
-sh=lambda z,c: round(z-c,2) if z>0 else 0
+# (S!=1: provisional pauses at S*z; tools/sched.py recomputes them from the sliced model)
+sh=lambda z,c: round(z*S-c,2) if z>0 else 0
 PC={1:BASE.CUTS['bubu'],2:BASE.CUTS['dudu']}
 P_BUBU=[(sh(z,PC[1]),d,m) for z,d,m in P_BUBU]; P_DUDU=[(sh(z,PC[2]),d,m) for z,d,m in P_DUDU]
 SCHED={pl:{sl:[(sh(z,PC[pl]),f) for z,f in v] for sl,v in d.items()} for pl,d in SCHED.items()}
@@ -35,10 +39,10 @@ for n,ps in A.items():
         ps=list(ps); wi=[i for i,q in enumerate(ps) if q[0].startswith('Day_den')][0]; bi=[i for i,q in enumerate(ps) if q[0].startswith('Bong_den_')]
         W=ps[wi][2].copy()
         for side in (-1,1):
-            endm=(side*(W[:,0]-cxb)>17)&(W[:,2]<9)
-            bl=[i for i in bi if side*(ps[i][2][:,0].mean()-cxb)>17 and ps[i][2][:,2].min()<9]
+            endm=(side*(W[:,0]-cxb)>17*S)&(W[:,2]<9*S)
+            bl=[i for i in bi if side*(ps[i][2][:,0].mean()-cxb)>17*S and ps[i][2][:,2].min()<9*S]
             zmin=min([W[endm,2].min()]+[ps[i][2][:,2].min() for i in bl]); drop=zmin-(BASE.CUTS['dudu']-0.15)
-            w=lambda z: ss_(9.0,zmin+1.8,z)
+            w=lambda z: ss_(9.0*S,zmin+1.8*S,z)
             W[endm,2]-=drop*w(W[endm,2])
             for i in bl:
                 q=list(ps[i]); q[2]=q[2]-np.array([0,0,drop*w(q[2][:,2].min())]); ps[i]=tuple(q)
@@ -52,7 +56,7 @@ for n,ps in A.items():
             p=np.zeros(len(T),np.int8)
             for c in set(paint)-{''}: p[paint==c]=IDX[c]
             if n=='dudu':   # base ring stays brown (no black needed in first layers)
-                zc=V[T][:,:,2].max(1); p[(p==IDX['K'])&(zc<=2.3)]=0
+                zc=V[T][:,:,2].max(1); p[(p==IDX['K'])&(zc<=2.3*S)]=0
             paint=p
             if nm.endswith('_than'):
                 Vc=V-np.array([0,0,0]); V,T,paint,ft=BASE.cut_body(np.asarray(V,np.float64),np.asarray(T),paint,IDX['K'] if n=='bubu' else 0,BASE.CUTS[n])
@@ -91,4 +95,4 @@ for n in ('bubu','dudu'):
 STRIDE=256*1.2
 OBJ=[('Bubu',out['bubu'],1,(128,128),'fig'),('De_Bubu',bases['bubu'],1,(50,50),'base'),('De_Dudu',bases['dudu'],1,(206,50),'base'),
      ('Dudu',out['dudu'],2,(128+STRIDE,128),'fig')]
-pickle.dump(dict(bubu=out['bubu'],dudu=out['dudu'],bases=bases,feet=feet,base_off=base_off,objects=OBJ,FIL=FIL,PAUSES={1:P_BUBU,2:P_DUDU},SCHED=SCHED),open('parts2.pkl','wb'))
+pickle.dump(dict(bubu=out['bubu'],dudu=out['dudu'],bases=bases,feet=feet,base_off=base_off,objects=OBJ,FIL=FIL,PAUSES={1:P_BUBU,2:P_DUDU},SCHED=SCHED),open(os.environ.get('OUT2','parts2.pkl'),'wb'))

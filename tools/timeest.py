@@ -9,7 +9,8 @@ LW,LH,RHO=0.42,0.16,1.24e-3            # mm, mm, g/mm3
 V_OUT,V_IN,V_SP,V_SOL=90.,140.,220.,150.   # effective mm/s
 SOLID=0.30; MIN_LT=4.0; TRAVEL=1.18; SUPPORT=1.10
 CHG=(45.,70.); FLUSH=(150.,350.)         # s per change, mm3 purged per change
-PAUSES={'bubu':[19.72],'dudu':[6.76,9.64,13.80,24.04,43.88]}
+_D=pickle.load(open(__import__('os').environ.get('PARTS','parts3.pkl'),'rb'))
+PAUSES={'bubu':[z for z,_,_ in _D['PAUSES'][1]],'dudu':[z for z,_,_ in _D['PAUSES'][2]]}; del _D
 def layer_model(names):
     out=None
     for n in names:
