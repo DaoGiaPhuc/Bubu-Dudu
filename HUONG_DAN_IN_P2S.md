@@ -20,10 +20,13 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
   đặc, miệng giữ đúng thiết kế nhưng viền mượt, không còn chấm trắng sót hay răng cưa theo tam giác.
   Lưới được cắt đúng theo đường viền nên ranh giới màu khi in là đường cong liền. Mặt trên mũ Bubu
   được làm mượt thêm (hết các vết lõm nhỏ), vẫn giữ nguyên dáng mũ và đuôi mũ.
+- **Chỉnh sửa v5.4 (móc treo):** khuyên tròn dạng dây được thay bằng **tai treo đặc** (bản dày 4,6 mm,
+  rộng 10 mm, lỗ 4,5 mm). Chân tai loe rộng ôm theo mặt mũ/đầu và cắm sâu 2,5 mm vào trong, tiết diện
+  ở lớp yếu nhất khoảng 65–73 mm² (gấp khoảng 6 lần khuyên cũ) nên rất khó gãy hay bung ra. Tai vẫn đặt
+  ngay trên tâm đầu để móc khoá treo thẳng. Bubu cao 79,4 mm, Dudu 72,9 mm.
 - **Chỉnh sửa v5.3:** gạc Dudu được đặt **đúng giữa bề rộng băng đô** và cắm sâu vào băng (không
-  còn chìa ra mép). Khuyên móc khoá của cả hai bé được làm lại: ống dày 2,7 mm, lỗ 4,2 mm (vừa khoen
-  hoặc xích), chân loe và cắm sâu khoảng 2 mm vào mũ/đầu, đặt **ngay trên tâm đầu** nên khi treo
-  móc khoá gần như thẳng đứng (lệch khoảng 1–2°, trước đây 6–9°). Bubu cao 77,9 mm, Dudu 72,9 mm.
+  còn chìa ra mép). Móc treo được dời **ngay trên tâm đầu** nên khi treo gần như thẳng đứng
+  (lệch khoảng 1–2°, trước đây 6–9°).
 - **Bàn in 1 = Bubu**, **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để đổi cuộn đã đặt sẵn ở đúng lớp.
 - Cài đặt riêng của từng object: lớp 0,16 mm, 3 vòng tường, support dạng tree (auto),
   đường nối (seam) dời ra sau lưng để không lộ trên mặt.

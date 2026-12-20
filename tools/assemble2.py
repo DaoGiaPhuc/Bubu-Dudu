@@ -7,7 +7,8 @@ COL={'W':'#F7F7F5','BL':'#1279BC','K':'#141414','Y':'#F2C12E','PK':'#F4B1A7','BR
 SH=pickle.load(open('reshape.pkl','rb'))['bubu_shift']
 def sub(name,cs,shift=(0,0,0)):
     v=B[name]; mask=np.isin(oc[name],cs); T=v['T'][mask]; u=np.unique(T); r=np.full(len(v['V']),-1); r[u]=np.arange(len(u)); return v['V'][u].astype(np.float64)+np.array(shift),r[T]
-from ring import make_ring, surface_z
+from ring import surface_z
+from lug import make_lug
 def head_centre(V):
     h=V[V[:,2]>40]; return (h[:,0].min()+h[:,0].max())/2,(h[:,1].min()+h[:,1].max())/2
 def centre_x(V,cx):
@@ -22,7 +23,7 @@ def parts(name):
         out.insert(0,('Khoa_that_lung (vang)','Y',bV,bT,None))
         # keyring: centred over the head (hangs straight), thick tube sunk into the hat with a flared collar
         hatm=[(V,T) for nm,e,V,T,p in out if nm.startswith('Mu_om')]
-        hx,hy=head_centre(C['bubu']['V']); rV,rT,ri=make_ring(hatm,hx,hy); print('bubu ring',round(hx,2),round(hy,2),ri)
+        hx,hy=head_centre(C['bubu']['V']); rV,rT,ri=make_lug(hatm,hx,hy); print('bubu ring',round(hx,2),round(hy,2),ri)
         out.append(('Moc_khoa (den)','K',rV,rT,None))
         out.append(('Chom_bong_mu (trang)','W',*sub('Bubu_white',[8],(SH,0,0)),None))
         c=C['bubu']['lab'] if 'lab' in C['bubu'] else cls['bubu']; paint=np.full(len(c),'',object)
@@ -45,7 +46,7 @@ def parts(name):
             aV=aV+np.array([0,ty,dz]); print('antler move',np.round([0,ty,dz],2),'band y',round(sl[:,1].min(),2),round(sl[:,1].max(),2),'surface z',zs.min().round(2),zs.max().round(2))
             out.append(('Gac (nau dam)','DB',aV,aT,None))
         bodym=[(C['dudu']['V'],C['dudu']['T']),(bandV,bandT)]
-        rV,rT,ri=make_ring(bodym,hx,hy); print('dudu ring',round(hx,2),round(hy,2),ri)
+        rV,rT,ri=make_lug(bodym,hx,hy); print('dudu ring',round(hx,2),round(hy,2),ri)
         out.append(('Moc_khoa (den)','K',rV,rT,None))
         from garland import deform
         Vb=C['dudu']['V']; rb_=np.hypot(Vb[:,0]-P['cx'],Vb[:,1]-P['cy']); base_top=float(Vb[(rb_>15)&(Vb[:,2]<6),2].max()); print('base_top',base_top)
