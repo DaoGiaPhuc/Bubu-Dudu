@@ -29,6 +29,8 @@ for n,col in (('bubu',(205,205,205)),('dudu',(195,126,90))):
               (f['y0']-1.9,6.2,'chặn ▼',(200,0,0)),(f['back_max']+0.3,4.6,'miệng rãnh',(0,130,0))])
     # arrow: figure is pushed toward the back
     S=55; u0=f['front']-3; y_=46+(8-6.2)*S; x0=(f['y0']+1-u0)*S; x1=(f['y1']-0.5-u0)*S
+    tw=dr.textlength('lắp: đẩy bé lùi về sau đến khi chặt tay',font=f2)
+    dr.rectangle([x0-28,y_-20,max(x1+30,x0-20+tw+8),y_+14+f2.size+10],fill=(255,255,255),outline=(0,90,200))
     dr.line([(x0,y_),(x1,y_)],fill=(0,90,200),width=5); dr.polygon([(x1,y_-12),(x1+22,y_),(x1,y_+12)],fill=(0,90,200))
     dr.text((x0-20,y_+14),'lắp: đẩy bé lùi về sau đến khi chặt tay',fill=(0,90,200),font=f2)
     ims+= [a,b]

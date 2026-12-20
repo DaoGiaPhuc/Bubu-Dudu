@@ -108,9 +108,13 @@ def cut_body(V, T, paint, foot_paint, CUT=CUT):
     p2[new] = foot_paint
     return V2, T2, p2, feet
 
-def make_base(feet, cx, cy, extra=0.0):
+PEAK_ANG = 50.0                         # channel gable pitch (fix56.py roof step); the rail ridge copies it
+GAP_R = 0.50                            # vertical gap ridge -> roof (about 0.3 mm measured square to the roof; room for roof droop)
+def make_base(feet, cx, cy, extra=0.0, peak=True):
     """base centred at (cx, cy) in figure coordinates (feet given in figure coordinates, sole at z=0).
-    extra: grow the rails' half width (tolerance studies only)"""
+    extra: grow the rails' half width (tolerance studies only)
+    peak: give each rail a 50 deg ridge that fills the channel's gable roof (leaves ~0.25 mm clearance),
+          so the assembled foot has no empty pocket above the rail."""
     r = 1.0
     prof = [(0, 0), (BASE_R - 0.4, 0), (BASE_R, 0.4), (BASE_R, BASE_T - r)]
     for a in np.linspace(0, np.pi / 2, 10)[1:]:
@@ -123,6 +127,23 @@ def make_base(feet, cx, cy, extra=0.0):
         h = lambda z, y: dt_half(z, y, f, extra)
         ya, yb = f['y0'], f['y1']
         rails.append(prism(f['x'], ya, yb, BASE_T + za, BASE_T + zb, h(za, ya), h(zb, ya), h(za, yb), h(zb, yb)))
+        if peak:
+            # follow the channel's gable (same section as fix56.py 'roof'): roof line from
+            # (half width ha(y), z 1.85) to (0.03, apex). The ridge copies that line moved down by GAP_R.
+            ha = lambda y: dt_half(DT_H, y, f, CLR0) + 0.02
+            apex = DT_H + CLR_T + max(ha(f['y0']), ha(f['back_max'] + 3.0)) / np.tan(np.radians(PEAK_ANG))
+            P = []
+            for y in (ya, yb):
+                hw = dt_half(zb, y, f); g0, z0 = ha(y), DT_H + CLR_T - 0.05   # nominal rail top half width; roof line foot
+                k = (apex - z0) / (g0 - 0.03)                               # roof slope dz/dx
+                # ridge flank parallel to the roof, GAP_R lower; starts at the rail top edge
+                ztop_at = lambda x: z0 + (g0 - x) * k - GAP_R
+                xr = 0.15
+                assert ztop_at(hw) <= zb + 0.02, (ztop_at(hw), zb)
+                e = extra                                                   # tolerance study: whole ridge grows/shrinks with the rail
+                P += [(f['x'] - hw - e, y, BASE_T + zb - 0.01), (f['x'] + hw + e, y, BASE_T + zb - 0.01),
+                      (f['x'] - xr - e, y, BASE_T + ztop_at(xr) + e * (np.hypot(1, k) - k)), (f['x'] + xr + e, y, BASE_T + ztop_at(xr) + e * (np.hypot(1, k) - k))]
+            rails.append(hull(P))
     B = B + mf.Manifold.batch_boolean(rails, mf.OpType.Add)
     V, T, _ = from_manifold(B)
     return V, T

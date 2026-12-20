@@ -217,6 +217,12 @@ if on('roof'):
         p2=old[np.clip(fid,0,len(old)-1)].copy(); p2[newf]=fp
         log.append(f'roof {n}: body {len(b["T"])}->{len(T2)} tris, channel paint {fp}')
         b['V'],b['T']=V2,T2; b['paint']=p2 if b['paint'] is not None else None
+# ---------- rail ridge: bases rebuilt so each rail fills the channel's gable roof (no empty pocket in the foot) ----------
+if on('ridge'):
+    for n in ('bubu','dudu'):
+        cx,cy=D['base_off'][n]; bV,bT=BASE.make_base(D['feet'][n],cx,cy,peak=True)
+        p=D['bases'][n][0]; p['V'],p['T']=bV-np.array([cx,cy,0]),bT
+        log.append(f'ridge {n}: base vol {M(p["V"],p["T"]).volume():.0f} mm3')
 # ---------- headband ends (Dudu): crisp 48deg chamfer wedge (convex hull, planar faces) under each band tip ----------
 # (a voxel/SDF fill was tried first: it supported the tips but left a wavy lip below the band end -> replaced)
 if on('band'):

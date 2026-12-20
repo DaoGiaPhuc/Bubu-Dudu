@@ -37,6 +37,10 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
     dừng sớm hay muộn hơn chút ít chứ không bị kẹt cứng.
   - **Trần rãnh dạng mái nhọn 50°:** không còn mặt trần phẳng cần bắc cầu hay cần support bên trong
     rãnh. Tường quanh rãnh mỏng nhất là 1,18 mm.
+  - **Ray có sống mái khớp với trần rãnh** (mặt cắt ray hình ngũ giác, cao tổng 3,2 mm): khi lắp vào, ray
+    lấp kín phần mái tam giác, chân không còn khoảng rỗng. Chỉ chừa khe trượt khoảng 0,3 mm (vuông góc
+    với mái) để lắp vào trơn tay; khoảng khí trong rãnh giảm 61%. Sống mái hướng lên trên nên đế vẫn in
+    không cần support.
   - **Tấm lót in (`Tam_lot_in`, bỏ sau khi in):** tấm mỏng 0,52 mm bao quanh hai bàn chân (và hai đầu
     dây đèn của Dudu). Tấm cách chân 0,5 mm, nối với chân bằng các **cầu bẻ nhỏ 0,6 mm**. Tấm giúp bám
     bàn in tốt hơn brim mà không dính vào miệng rãnh đuôi én. **Brim đã tắt.**
