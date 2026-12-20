@@ -1,3 +1,4 @@
+import sys; sys.path.insert(0,'tools')
 import numpy as np, pickle, open3d as o3d, scipy.ndimage as ndi, sys, time
 from skimage.measure import marching_cubes
 from scipy.spatial import cKDTree
@@ -81,16 +82,23 @@ def build(name,P):
     print(name,'torso done',round(time.time()-t0),'s')
     del D,dfull,d,X,Y,Z
     # ---------- head ----------
-    D=np.load(f'cache/{name}_head2.npz' if name=='bubu' else f'cache/{name}_head.npz'); x0=D['x0']; sh=tuple(D['shape']); X,Y,Z=axes(x0,sh)
     if name=='bubu':
-        H=P['hat']; n=np.array(H['n'])/np.linalg.norm(H['n']); p0=np.array(H['p0'])
+        from hatfix import load_head,smin,old_hat_ramped
+        SH=pickle.load(open('reshape.pkl','rb'))['bubu_shift']; sv=np.array([SH,0,0])
+        D,x0,sh=load_head(SH); X,Y,Z=axes(x0,sh)
+    else:
+        D=np.load(f'cache/{name}_head.npz'); x0=D['x0']; sh=tuple(D['shape']); X,Y,Z=axes(x0,sh)
+    if name=='bubu':
+        H=P['hat']; n=np.array(H['n'])/np.linalg.norm(H['n']); p0=np.array(H['p0'])+sv
         de=D['earless']; dfull=D['full']
         pl=(X-p0[0])*n[0]+(Y-p0[1])*n[1]+(Z-p0[2])*n[2]
         crown=np.maximum.reduce([ndi.gaussian_filter(de,0.4/RES)-H['t'],-dfull-1.5,-pl])
-        # merge the original slouchy hat (tail) into the fitted crown with a smooth union -> one seamless hat
-        hs=np.minimum(D['old_shell']-0.6,D['old_solid']); k=0.9
-        hh=np.clip(0.5+0.5*(hs-crown)/k,0,1); crown=hs*(1-hh)+crown*hh-k*hh*(1-hh)
-        crown=np.maximum(crown,-dfull-1.5)
+        # original slouchy hat kept; filled down to the crown and eased into it near its old opening rim
+        # (that rim used to stand ~2.5 mm proud of the crown and read as a diagonal fold)
+        hs,_=old_hat_ramped(D,crown,x0,sh,SH,cx,cy,A=3.8,W=11.0)
+        crown=ndi.gaussian_filter(smin(crown,hs,2.2),0.45/RES)
+        crown=np.maximum.reduce([crown,-dfull-1.5,np.where(X>cx+SH,0.15-D['ear'],-50.0)])
+        cx=cx+SH
         out.append(('Mu_om_dau (xanh)','BL',mc(crown,x0,'hat crown',target=120000)))
         # fur brim: rounded roll hugging the skull around the hat opening, ears excluded
         ang=np.arctan2(Y-cy,X-cx)
@@ -106,7 +114,7 @@ def build(name,P):
     return out,P
 if __name__=='__main__':
     PS=pickle.load(open('gparams.pkl','rb'))
-    PS['bubu']['hat']['r_brim']=2.3; PS['bubu']['hat']['t']=1.0; PS['dudu']['band']['zlo']=50.3
+    PS['bubu']['hat']['r_brim']=2.3; PS['bubu']['hat'].update(tail=[(-37,0.5,58),(-40,0.5,71),(-56,-0.5,66),(-60,-0.8,45)],tail_r0=9.5,tail_r1=3.4); PS['bubu']['hat']['t']=1.0; PS['dudu']['band']['zlo']=50.3
     names=sys.argv[1:] or ['bubu','dudu']
     try: res=pickle.load(open('garments2.pkl','rb'))
     except Exception: res={}

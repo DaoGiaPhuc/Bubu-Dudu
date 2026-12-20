@@ -4,33 +4,57 @@ C=pickle.load(open('clean.pkl','rb')); o,m=pickle.load(open('v2.pkl','rb')); oc=
 G=pickle.load(open('garments2.pkl','rb')); cls=pickle.load(open('cls.pkl','rb'))
 B={v['name']:v for v in o.values()}
 COL={'W':'#F7F7F5','BL':'#1279BC','K':'#141414','Y':'#F2C12E','PK':'#F4B1A7','BR':'#C37E5A','GR':'#2F7D45','OR':'#E9A450','DB':'#6B4226'}
-def sub(name,cs):
-    v=B[name]; mask=np.isin(oc[name],cs); T=v['T'][mask]; u=np.unique(T); r=np.full(len(v['V']),-1); r[u]=np.arange(len(u)); return v['V'][u].astype(np.float64),r[T]
+SH=pickle.load(open('reshape.pkl','rb'))['bubu_shift']
+def sub(name,cs,shift=(0,0,0)):
+    v=B[name]; mask=np.isin(oc[name],cs); T=v['T'][mask]; u=np.unique(T); r=np.full(len(v['V']),-1); r[u]=np.arange(len(u)); return v['V'][u].astype(np.float64)+np.array(shift),r[T]
+def centre_x(V,cx):
+    V=V.copy(); V[:,0]+=cx-(V[:,0].min()+V[:,0].max())/2; return V
 def parts(name):
     P=pickle.load(open('gparams.pkl','rb'))[name]
     out=[]; gar,PP=G[name]
     for nm,ext,mesh in gar:
         if mesh is not None: out.append((nm,ext,mesh[0],mesh[1],None))
     if name=='bubu':
-        bV,bT=sub('Bubu_gold',[0]); bV=bV.copy(); bV[:,1]+=PP['belt_front_y']+0.45-bV[:,1].max()
+        bV,bT=sub('Bubu_gold',[0]); bV=centre_x(bV,P['cx']); bV[:,1]+=PP['belt_front_y']+0.45-bV[:,1].max()
         out.insert(0,('Khoa_that_lung (vang)','Y',bV,bT,None))
-        out.append(('Moc_khoa (den)','K',*sub('Bubu_black',[1]),None))
-        out.append(('Chom_bong_mu (trang)','W',*sub('Bubu_white',[8]),None))
+        out.append(('Moc_khoa (den)','K',*sub('Bubu_black',[1],(SH,0,0)),None))
+        out.append(('Chom_bong_mu (trang)','W',*sub('Bubu_white',[8],(SH,0,0)),None))
         c=cls['bubu']; paint=np.full(len(c),'',object)
         paint[c=='black']='K'; paint[np.isin(c,['pink','tongue'])]='PK'
         out.append(('Bubu_than','W',C['bubu']['V'],C['bubu']['T'],paint))
     else:
-        bV,bT=sub('Dudu_gold',[0]); bV=bV.copy(); bV[:,1]+=PP['belt_front_y']+0.45-bV[:,1].max()
+        bV,bT=sub('Dudu_gold',[0]); bV=centre_x(bV,P['cx']); bV[:,1]+=PP['belt_front_y']+0.45-bV[:,1].max()
         out.insert(0,('Khoa_that_lung (den)','K',bV,bT,None))
         out.append(('Moc_khoa (den)','K',*sub('Dudu_black',[1]),None))
-        out.append(('Gac (nau dam)','DB',*sub('Dudu_dark_brown',list(range(12))),None))
+        # antlers stand on top of the blue headband (base sunk into the band, not floating behind it)
+        bandV=[V for nm,e,V,T,p in out if nm.startswith('Bang_do')][0]
+        for grp in [range(6),range(6,12)]:
+            aV,aT=sub('Dudu_dark_brown',list(grp)); zb=aV[:,2].min(); bm=aV[:,2]<zb+0.8; base=aV[bm].mean(0)
+            s_=bandV[np.abs(bandV[:,0]-base[0])<1.6]; top=s_[s_[:,2]>s_[:,2].max()-0.25]
+            yc=(bandV[np.abs(bandV[:,0]-base[0])<0.4][:,1].min()+bandV[np.abs(bandV[:,0]-base[0])<0.4][:,1].max())/2
+            ty=yc+0.9-base[1]          # footprint centred on the band's crest
+            near=s_[np.abs(s_[:,1]-(base[1]+ty))<1.8]; ztop=near[:,2].max()
+            aV=aV+np.array([0,ty,ztop-0.9-zb]); print('antler move',np.round([0,ty,ztop-0.9-zb],2))
+            out.append(('Gac (nau dam)','DB',aV,aT,None))
         from garland import deform
         Vb=C['dudu']['V']; rb_=np.hypot(Vb[:,0]-P['cx'],Vb[:,1]-P['cy']); base_top=float(Vb[(rb_>15)&(Vb[:,2]<6),2].max()); print('base_top',base_top)
         cloth=[(V,T) for nm,ext,V,T,p in out]+[(C['dudu']['V'],C['dudu']['T'])]
         bl=[('GR',sub('Dudu_green',[c])) for c in [1,2,3]]+[('Y',sub('Dudu_gold',[c])) for c in [1,2,3]]+[('RD',sub('Dudu_red',[c])) for c in [0,1,2]]+[('BL',sub('Dudu_blue',[c])) for c in [10,11]]
+        # the right-hand low bulb straddles the hem pause: slide it down along the hanging end (stays below 8.6 mm -> yellow)
+        k,(gV,gT)=bl[2]; gV=gV+np.array([0.35,0,-1.4]); bl[2]=(k,(gV,gT))
+        for i,dz in [(-1,-0.12),(7,-0.36),(8,1.0)]:   # keep bulbs clear of the colour-change layers
+            k,(gV,gT)=bl[i]; bl[i]=(k,(gV+np.array([0,0,dz]),gT))
         w,bb,dy=deform(sub('Dudu_green',[0]),[b for _,b in bl],cloth,P['cx'],base_top); print('garland max move',dy.max().round(2))
         out.append(('Day_den (xanh la)','GR',*w,None))
-        for (k,_),(bV,bT) in zip(bl,bb): out.append(('Bong_den_'+k,k,bV,bT,None))
+        # final bulb colours (1 AMS: yellow lives in slot 3 below the hem, white above, tan/blue around the belt)
+        for (k,_),(bV,bT) in zip(bl,bb):
+            zlo,zhi=bV[:,2].min(),bV[:,2].max()
+            if zhi<=8.62: k='Y'
+            elif (8.84<=zlo and zhi<=11.70) or zlo>=15.88: k='W'
+            elif 11.72<=zlo and zhi<=15.86: k='BL'   # on the black belt: blue reads clearly
+            else: k='BL'
+            print('bulb',k,round(zlo,2),round(zhi,2))
+            out.append(('Bong_den_'+k,k,bV,bT,None))
         c=cls['dudu']; paint=np.full(len(c),'',object)
         paint[c=='black']='K'; paint[c=='dark_brown']='DB'; paint[c=='orange']='OR'
         out.append(('Dudu_than','BR',C['dudu']['V'],C['dudu']['T'],paint))

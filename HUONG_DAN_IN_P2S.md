@@ -11,6 +11,11 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
   Túi đeo chéo, quai đeo và búp bê cũ (bị áo che, làm áo cộm lên) đã được xóa khỏi thân.
   Mũ Bubu là một khối liền (đuôi mũ rủ, chỉ lộ một tai đen như ảnh mẫu). Đuôi của cả hai bé
   lòi ra sau quần. Dây đèn của Dudu được kéo sát vào áo và dính liền với áo để in chắc.
+- **Chỉnh sửa v5:** mắt, miệng, má của cả hai bé được làm **phẳng, nằm gọn trong khuôn đầu**
+  (không lồi, không bọng mắt; màu vẫn được tô sẵn). Đầu Bubu được dời cho thẳng hàng với thân nên
+  khóa thắt lưng và nút áo nằm đúng giữa (cả Dudu cũng vậy). Mũ Bubu giữ nguyên kiểu cũ, chỉ xoá
+  nếp gấp xéo. Gạc Dudu mọc ra từ băng đô xanh. Đầu Dudu tròn đầy ra phía sau giống Bubu. Dây đèn
+  có thêm bóng **vàng** ở hai đầu dây.
 - **Bàn in 1 = Bubu**, **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để đổi cuộn đã đặt sẵn ở đúng lớp.
 - Cài đặt riêng của từng object: lớp 0,16 mm, 3 vòng tường, support dạng tree (auto),
   đường nối (seam) dời ra sau lưng để không lộ trên mặt.
@@ -22,7 +27,7 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
 | 1 | Trắng | `#F7F7F5` | Thân Bubu, viền lông, cổ áo, nút áo |
 | 2 | Xanh dương | `#1279BC` | Mũ, áo, băng đô |
 | 3 | Đen | `#141414` | Mắt, tai Bubu, bàn chân Bubu, thắt lưng, móc khóa |
-| 4 | Vàng | `#F2C12E` | Khóa thắt lưng của Bubu |
+| 4 | Vàng | `#F2C12E` | Khóa thắt lưng của Bubu, bóng đèn vàng của Dudu |
 | 5 | Hồng | `#F4B1A7` | Má và lưỡi Bubu |
 | 6 | Nâu sáng | `#C37E5A` | Thân Dudu |
 | 7 | Xanh lá | `#2F7D45` | Dây đèn |
@@ -47,19 +52,20 @@ Gán khay AMS khi bấm *Print plate*:
 - **Dừng ở Z ≈ 22 mm**: rút cuộn Vàng ra khỏi khay 4, lắp cuộn **Hồng** vào rồi bấm Resume.
   Lúc dừng máy không dùng khay 4, nên rút cuộn ra an toàn.
 
-## 3. Bàn in 2 – Dudu (dừng 4 lần)
+## 3. Bàn in 2 – Dudu (dừng 5 lần)
 
 | Khay AMS | Lúc bắt đầu | Gán filament |
 |---|---|---|
 | Khay 1 | Nâu sáng | F6 |
 | Khay 2 | Xanh dương | F2 |
-| Khay 3 | **Trắng** | F1 **và** F3 |
+| Khay 3 | **Vàng** | F4, F1 **và** F3 |
 | Khay 4 | **Xanh lá** | F7, F8 **và** F9 |
 
 Các lần dừng (máy tự dừng, thay cuộn rồi bấm Resume):
 
 | Z (mm) | Thay cuộn |
 |---|---|
+| 8,84 | Khay 3: Vàng → **Trắng** (gấu áo; bóng vàng đã in xong) |
 | 11,72 | Khay 3: Trắng → **Đen** (thắt lưng) |
 | 15,88 | Khay 3: Đen → **Trắng** (cổ tay áo, nút, cổ áo, bóng đèn trắng) |
 | 26,12 | Khay 3: Trắng → **Đen** (mắt, miệng, móc khóa) **và** Khay 4: Xanh lá → **Cam** (má). Thay cả hai rồi mới Resume |
@@ -67,11 +73,11 @@ Các lần dừng (máy tự dừng, thay cuộn rồi bấm Resume):
 
 Đã mô phỏng từng lớp: mỗi lớp cần tối đa 4 màu và màu cần dùng luôn có sẵn trong khay.
 
-**Thỏa hiệp do chỉ có 4 khay:** ở độ cao thắt lưng của Dudu, mẫu cần cùng lúc nâu, xanh,
-đen, xanh lá cùng vàng và đỏ. Vì vậy:
+**Màu bóng đèn với 4 khay:** bóng ở hai đầu dây rủ thấp (dưới 8,7 mm) in **vàng** (khay 3 bắt
+đầu bằng cuộn vàng), bóng ở ngực/vai in **trắng**, bóng nằm trên thắt lưng đen in **xanh dương**.
+Ở độ cao thắt lưng, máy đã dùng đủ 4 màu (nâu, xanh, đen, xanh lá), nên:
 - khóa thắt lưng của Dudu in **nâu sáng** (giống khóa đồng, nổi rõ trên thắt lưng đen);
-- các bóng đèn đỏ/vàng in **trắng** (bóng cao hơn 15,9 mm) hoặc **xanh dương** (bóng thấp hơn),
-  cùng 3 bóng xanh lá và 2 bóng xanh dương gốc.
+- không thể có bóng đỏ/vàng ở giữa người nếu không thêm AMS.
 
 Nếu sau này có thêm AMS thứ 2, chỉ cần đổi màu filament của các part `Khoa_that_lung` và
 `Bong_den` trong Bambu Studio là in đúng 100% màu.
