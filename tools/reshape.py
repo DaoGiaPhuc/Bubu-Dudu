@@ -63,7 +63,11 @@ for n in ['bubu','dudu']:
         shift=P[n]['cx']-np.mean(ex); info['bubu_shift']=float(shift)
         V[:,0]+=shift*ss(26.8,29.5,V[:,2]); print('  head shift',round(shift,3))
     else:
-        cy=P[n]['cy']; wz=ss(29,38,V[:,2])*(1-ss(47,58.5,V[:,2])); wy=ss(-1,13,V[:,1]-cy)
-        V[:,1]+=2.6*wz*wy
+        # rounder back of the head / nape: a smooth bell (peak ~z 42) instead of a flat plateau,
+        # strongest on the centre line and easing off toward the sides so the back reads as a dome
+        cy=P[n]['cy']; cx=P[n]['cx']; z=V[:,2]
+        wz=np.where((z>27)&(z<58),np.sin(np.pi*np.clip((z-27)/31,0,1))**2,0.0)
+        wy=ss(-1,13,V[:,1]-cy); wx=1-0.45*ss(6,18,np.abs(V[:,0]-cx))
+        V[:,1]+=1.8*wz*wy*wx
     out[n]=dict(V=V,T=T,free=np.r_[C[n]['free'],np.zeros(len(V)-len(C[n]['free']),bool)],lab=np.asarray(lab if n=='dudu' else c,dtype=object))
 pickle.dump(out,open('clean.pkl','wb')); pickle.dump(info,open('reshape.pkl','wb'))

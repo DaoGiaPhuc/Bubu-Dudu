@@ -10,11 +10,11 @@ items={int(a):tuple(map(float,b.split()[-3:])) for a,b in re.findall(r'<item obj
 objs={}
 for oid,body in re.findall(r'<object id="(\d+)"[^>]*>\s*<components>(.*?)</components>',main,re.S):
     objs[int(oid)]=[(p,int(c)) for p,c in re.findall(r'p:path="([^"]*)" objectid="(\d+)"',body)]
-plates=re.findall(r'plater_id" value="(\d+)".*?object_id" value="(\d+)"',ms,re.S)
+plates=[(pl,oid) for blk in re.findall(r'<plate>(.*?)</plate>',ms,re.S) for pl in re.findall(r'plater_id" value="(\d+)"',blk) for oid in re.findall(r'object_id" value="(\d+)"',blk)]
 FIL=pickle.load(open('parts2.pkl','rb'))['FIL']
-res={}
+res={}; PG={}; FIGDONE={}
 for plate,oid in plates:
-    oid=int(oid); tx=items[oid]; groups=collections.defaultdict(list); zr=collections.defaultdict(lambda:[1e9,-1e9])
+    oid=int(oid); tx=items[oid]; groups=PG.setdefault(plate,collections.defaultdict(list)); zr=collections.defaultdict(lambda:[1e9,-1e9])
     cache={}
     for path,cid in objs[oid]:
         if path not in cache: cache[path]=zf.read(path.lstrip('/'))
@@ -28,12 +28,14 @@ for plate,oid in plates:
         for f in np.unique(st):
             Tf=T[st==f]; groups[int(f)].append((V,Tf)); z=V[Tf][:,:,2]
             zr[(int(f),pname[cid])]=[float(z.min()),float(z.max())]
-    res[int(plate)]=dict(groups={f:len(sum([list(t) for _,t in g],[])) for f,g in groups.items()},zr={f'{k[0]}|{k[1]}':v for k,v in zr.items() if isinstance(k,tuple)},tx=tx)
+    res[f'{plate}/{oid}']=dict(groups={f:len(sum([list(t) for _,t in g],[])) for f,g in groups.items()},zr={f'{k[0]}|{k[1]}':v for k,v in zr.items() if isinstance(k,tuple)},tx=tx)
     # export for renderer
     sys.path.insert(0,'render'); from export import export
     G=[]
     for f,g in groups.items():
         for i,(V,T) in enumerate(g): G.append((f'f{f}_{i}',FIL[f-1][1],V.astype(np.float32),T))
     export(G,f'{outdir}/plate{plate}')
+    if plate not in FIGDONE:      # first object on the plate = the figure: a figure-only scene for close-up renders
+        FIGDONE[plate]=1; export(G,f'{outdir}/plate{plate}fig')
 print(json.dumps(res,indent=1,ensure_ascii=False))
 print(zf.read('Metadata/custom_gcode_per_layer.xml').decode())
