@@ -1,0 +1,47 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const P=new URLSearchParams(location.search);
+const dir=P.get('d'), W=+P.get('w')||1400, H=+P.get('h')||1400;
+const az=+P.get('az')||0, el=+(P.get('el')??10), zoom=+P.get('zoom')||1, fz=P.get('fz'), fx=P.get('fx');
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,logarithmicDepthBuffer:true});
+r.setPixelRatio(1); r.setSize(W,H); r.outputColorSpace=THREE.SRGBColorSpace;
+r.toneMapping=THREE.NeutralToneMapping; r.toneMappingExposure=1.0;
+r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color(P.get('bg')?('#'+P.get('bg')):'#eeeeec');
+const pm=new THREE.PMREMGenerator(r); s.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; s.environmentIntensity=0.55;
+const man=await (await fetch(dir+'/manifest.json')).json();
+const box=new THREE.Box3(); const meshes=[];
+for(const g of man){
+  const v=new Float32Array(await (await fetch(dir+'/'+g.v)).arrayBuffer());
+  const t=new Uint32Array(await (await fetch(dir+'/'+g.t)).arrayBuffer());
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(v,3)); geo.setIndex(new THREE.BufferAttribute(t,1));
+  geo.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(g.color),roughness:0.62,metalness:0.0});
+  const m=new THREE.Mesh(geo,mat); m.castShadow=true; m.receiveShadow=true; s.add(m); geo.computeBoundingBox(); box.union(geo.boundingBox); meshes.push(m);
+}
+const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3());
+// floor
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.ShadowMaterial({opacity:0.18}));
+fl.position.set(c.x,c.y,box.min.z-0.01); fl.receiveShadow=true; s.add(fl);
+const key=new THREE.DirectionalLight(0xffffff,1.6); key.castShadow=true; key.shadow.mapSize.set(4096,4096);
+const R=Math.max(sz.x,sz.y,sz.z)*1.5; Object.assign(key.shadow.camera,{left:-R,right:R,top:R,bottom:-R,near:1,far:2000}); key.shadow.bias=-0.0004; key.shadow.normalBias=0.05;
+s.add(key); s.add(key.target);
+const fill=new THREE.DirectionalLight(0xffffff,0.5); s.add(fill); s.add(fill.target);
+s.add(new THREE.HemisphereLight(0xffffff,0xcccccc,0.55));
+let target=c.clone(); if(fz) target.z=+fz; if(fx) target.x=+fx; if(P.get('fy')) target.y=+P.get('fy');
+const a=az*Math.PI/180, e=el*Math.PI/180;
+const dirv=new THREE.Vector3(Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e));
+const dist=(Math.max(sz.z,Math.hypot(sz.x,sz.y))*0.5)/Math.tan(11*Math.PI/180)*1.12/zoom;
+const oh=+P.get('oh')||0;   // orthographic: half view height in mm (true scale = H/(2*oh) px per mm)
+const cam=oh?new THREE.OrthographicCamera(-oh*W/H,oh*W/H,oh,-oh,0.5,4000):new THREE.PerspectiveCamera(22,W/H,Math.max(0.5,Math.min(20,dist*0.3)),2000); cam.up.set(0,0,1);
+cam.position.copy(target).addScaledVector(dirv,dist); cam.lookAt(target);
+const kd=new THREE.Vector3(Math.sin(a-0.7),-Math.cos(a-0.7),1.1).normalize();
+key.position.copy(c).addScaledVector(kd,400); key.target.position.copy(c);
+const fd=new THREE.Vector3(Math.sin(a+1.2),-Math.cos(a+1.2),0.4).normalize();
+fill.position.copy(c).addScaledVector(fd,400); fill.target.position.copy(c);
+r.render(s,cam); window.DONE=true;
+</script></body></html>

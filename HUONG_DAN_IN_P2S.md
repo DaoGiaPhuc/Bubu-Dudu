@@ -62,6 +62,9 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
   - Lịch thay cuộn không đổi: các màu mới dùng đều đã có sẵn trong khay ở đúng lớp đó (đã mô phỏng lại
     toàn bộ từng lớp).
   - **Không xoá hay dời các part `..._trong_ao`.** Chúng nằm đúng chỗ của thân bên trong áo.
+  - **Viền giày Bubu phẳng hẳn:** trước đó viền giày còn những răng cưa trắng nhỏ (cao 0,2–0,4 mm) đâm xuống
+    phần đen. Nay toàn bộ phần dưới 3,1 mm là đen, nên viền giày là một đường thẳng sắc. Ảnh so sánh:
+    `preview/vien_giay_truoc_sau.png`.
 - **Bàn in 1 = Bubu + 2 đế đen** (`De_Bubu`, `De_Dudu`), **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để
   đổi cuộn đã đặt sẵn ở đúng lớp.
 - Hai bé in **đứng trên hai bàn chân**, trên tấm lót in. Chiều cao khi lắp lên đế: Bubu khoảng

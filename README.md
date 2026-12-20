@@ -167,5 +167,6 @@ là **giảm số lần đổi màu** mà không đổi bề ngoài:
 | `bubu_dudu_keychain.3mf` | File in (2 bàn, 9 filament, lệnh dừng đặt sẵn) |
 | `HUONG_DAN_IN_P2S.md` | Hướng dẫn in, gán khay AMS, thay cuộn, lắp đế |
 | `preview/` | Ảnh render từ chính file 3MF: mọi góc, cận cảnh, mặt cắt khoá đế, ảnh QC |
+| `preview/kich_thuoc_that_A4.pdf` | Bảng so kích thước thật với thước, thẻ ATM, pin AA. In A4 nằm ngang, chọn tỉ lệ 100 % |
 | `Ref/` | File gốc dùng để lấy màu và hình |
 | `tools/` | Mã nguồn dựng file và các script kiểm tra (`fix56.py`, `hidecol.py`, `audit*.py`, `timeest.py`, `combo.py`, …) |

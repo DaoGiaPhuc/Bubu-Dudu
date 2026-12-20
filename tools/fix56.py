@@ -238,9 +238,10 @@ if on('specks'):
     from zsplit import split_z   # long cut-body triangles cross the shoe line: split them at z 3.10 so the paint can stop there
     b['V'],b['T'],b['paint']=split_z(b['V'],b['T'],b['paint'] if b['paint'] is not None else np.zeros(len(b['T']),np.int64),3.10)
     pa=np.where(b['paint']==0,b['ext'],b['paint']); t=b['V'][b['T']]; c=t.mean(1); zmn=t[:,:,2].min(1); zmx=t[:,:,2].max(1)
-    w2b=(pa==1)&(zmn<2.70)&(c[:,2]<3.3)&(c[:,2]>1.0); b2w=((pa==3)&(zmx>3.95)&(c[:,2]<6.0))|((pa==3)&(c[:,2]>3.10)&(c[:,2]<6.0))   # shoe-top tips above the 3.10 split line
+    w2b=(pa==1)&(c[:,2]<3.10)&(c[:,2]>1.0);   # every white face under the split line -> black: the shoe top is one flat line (was zmn<2.70: left white teeth down to z 2.70)
+    b2w=((pa==3)&(zmx>3.95)&(c[:,2]<6.0))|((pa==3)&(c[:,2]>3.10)&(c[:,2]<6.0))   # shoe-top tips above the 3.10 split line
     b['paint']=b['paint'].copy(); b['paint'][w2b]=3; b['paint'][b2w]=0
-    log.append(f'specks bubu: {w2b.sum()} white->black below z2.75, {b2w.sum()} black->white above z3.85 (shoe top edge)')
+    log.append(f'specks bubu: {w2b.sum()} white->black below z3.10, {b2w.sum()} black->white above z3.85 (shoe top edge)')
 # ---------- F14: error-controlled decimation (paint borders locked), deviation <= 0.02 mm ----------
 if on('decim'):
     import decim as DC
