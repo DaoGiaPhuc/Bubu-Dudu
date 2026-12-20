@@ -11,7 +11,8 @@ for plate in (1,2):
         z=V[T][:,:,2]; lo=z.min(1); hi=z.max(1)
         # layer i covers (layers[i-1], layers[i]]; triangle present if overlaps
         bot=np.r_[0,layers[:-1]]
-        a=np.searchsorted(layers,lo,side='left'); b=np.searchsorted(layers,hi,side='left')
+        a=np.searchsorted(layers,lo+1e-6,side='left'); b=np.searchsorted(layers,hi-1e-6,side='left')  # a flat face lying exactly on a layer boundary has no volume in either layer
+        k=b>=a; a,b=a[k],b[k]
         pres=np.zeros(len(layers)+1,int); np.add.at(pres,a,1); np.add.at(pres,np.minimum(b+1,len(layers)),-1)
         need[f]=need.get(f,np.zeros(len(layers),bool))|(np.cumsum(pres)[:-1]>0)
     def loaded(slot,zv):

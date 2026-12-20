@@ -38,7 +38,9 @@ def layer_model(names):
 for plate,names,fig in ((1,['bubu','base'],'bubu'),(2,['dudu'],'dudu')):
     rows=layer_model(names); tm=0; vol=0; nchg=0; prev=set(); cum=[]
     for z,t,v,c in rows:
-        ch=max(len(c)-1,0)+(1 if prev and c and c!=prev else 0); nchg+=ch; prev=c or prev
+        # n colours cost n-1 changes when the layer can start with a colour of the previous layer
+        # (Bambu orders a layer's colours that way), one more otherwise
+        ch=(len(c)-1+(0 if (not prev or prev&c) else 1)) if c else 0; nchg+=ch; prev=c or prev
         tm+=max(t,MIN_LT)*SUPPORT; vol+=v; cum.append((z,tm,nchg))
     w=vol*RHO
     lo=tm+nchg*CHG[0]; hi=tm+nchg*CHG[1]

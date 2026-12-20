@@ -53,6 +53,15 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
   - **Lưới:** toàn bộ 34 part đều kín nước (watertight, manifold). Đã giảm số tam giác từ 5,0 triệu
     xuống 2,2 triệu với sai lệch ≤ 0,016 mm (nhỏ hơn rất nhiều so với lớp in 0,16 mm). File nhẹ còn 29 MB.
   - Xoá các vệt màu vụn 1 lớp ở mép giày Bubu (đường viền giày được cắt phẳng ở 3,1 mm). Có thêm ảnh xem trước cho từng bàn in trong Bambu Studio.
+- **v5.7 (tối ưu nhựa và thời gian, bề ngoài giữ nguyên):**
+  - Phần lõi thân nằm kín trong mũ hoặc áo được tách thành các part `..._trong_ao` (bị che), in bằng màu
+    đang in ở lớp đó. Nhờ vậy máy không phải đổi màu chỉ để in phần không ai thấy.
+    - Bubu có 3 part như vậy, Dudu có 4. Tổng cộng 41 part, đều kín nước.
+    - Kết quả: bớt khoảng 90 lần đổi màu, khoảng 1,2–1,8 giờ và 20–40 g nhựa xả.
+  - Hai đế đen bật *Flush into objects' infill*.
+  - Lịch thay cuộn không đổi: các màu mới dùng đều đã có sẵn trong khay ở đúng lớp đó (đã mô phỏng lại
+    toàn bộ từng lớp).
+  - **Không xoá hay dời các part `..._trong_ao`.** Chúng nằm đúng chỗ của thân bên trong áo.
 - **Bàn in 1 = Bubu + 2 đế đen** (`De_Bubu`, `De_Dudu`), **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để
   đổi cuộn đã đặt sẵn ở đúng lớp.
 - Hai bé in **đứng trên hai bàn chân**, trên tấm lót in. Chiều cao khi lắp lên đế: Bubu khoảng
@@ -177,11 +186,13 @@ hai đầu dây nằm ngoài mép đế, cách mặt bàn khoảng 3,5 mm, khôn
 - Lúc máy đang dừng, khay cần đổi không nạp filament vào đầu in nên có thể rút cuộn ra.
   Nếu dùng cuộn không có RFID, hãy chọn lại loại PLA và màu cho khay đó trên màn hình máy.
 - **Thời gian và nhựa (ước lượng, xem số chính xác trong Bambu Studio sau khi Slice):**
-  - Bàn 1 (Bubu + 2 đế): khoảng 530 lần đổi màu, tổng khoảng 8–13 giờ, nhựa thành phẩm khoảng 50 g, nhựa xả
-    bỏ khoảng 100–230 g. Dừng thay cuộn sau khoảng 2–3,5 giờ.
-  - Bàn 2 (Dudu): khoảng 640 lần đổi màu, tổng khoảng 9–15 giờ, nhựa thành phẩm khoảng 35 g, nhựa xả bỏ khoảng
-    120–280 g. Năm lần dừng rơi vào khoảng 1–1,5 h, 1,5–2,5 h, 2,5–4 h, 5–7,5 h và 6–9,5 h sau khi bắt
+  - Bàn 1 (Bubu + 2 đế): khoảng 480 lần đổi màu, tổng khoảng 7,5–11,5 giờ, nhựa thành phẩm khoảng 50 g,
+    nhựa xả bỏ khoảng 90–210 g. Dừng thay cuộn sau khoảng 2–3,5 giờ.
+  - Bàn 2 (Dudu): khoảng 555 lần đổi màu, tổng khoảng 8–12,5 giờ, nhựa thành phẩm khoảng 35 g, nhựa xả bỏ
+    khoảng 100–240 g. Năm lần dừng rơi vào khoảng 1–1,5 h, 1,5–2 h, 2,5–3,5 h, 4–6 h và 5,5–8 h sau khi bắt
     đầu, nên in bàn 2 từ buổi sáng.
+  - Vì sao không gộp 2 bé vào một bàn: xem mục *Vì sao không in 2 bé chung 1 bàn?* trong `README.md`
+    (thiếu khay ở 78 lớp, và gộp còn đổi màu nhiều hơn khoảng 9 %).
   - Mỗi cuộn nên còn ít nhất khoảng 150 g, nhất là trắng, xanh dương và nâu sáng.
 - Ảnh xem trước nằm trong thư mục `preview/` (ảnh render từ chính file 3MF, mọi góc).
 - Mã nguồn tạo file nằm trong thư mục `tools/` (đọc màu từ các file Ref, làm sạch thân, may trang phục theo thân, dựng project Bambu, mô phỏng từng lớp, các bước sửa lỗi v5.6 `fix56.py`, `vfill.py`, `band3.py`, `decim.py` và các script kiểm tra `audit*.py`, `rb_check.py`).

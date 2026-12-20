@@ -44,7 +44,7 @@ z.writestr('_rels/.rels','<?xml version="1.0" encoding="UTF-8"?>\n<Relationships
 z.writestr('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n <Default Extension="png" ContentType="image/png"/>\n <Default Extension="gcode" ContentType="text/x.gcode"/>\n <Default Extension="config" ContentType="text/xml"/>\n <Default Extension="xml" ContentType="text/xml"/>\n</Types>\n')
 # model_settings with per-object print overrides (safe subset)
 OVR=[('layer_height','0.16'),('enable_support','1'),('support_type','tree(auto)'),('support_threshold_angle','30'),('seam_position','back'),('wall_loops','3'),('sparse_infill_density','15%'),('brim_type','no_brim'),('bridge_no_support','1')]
-OVR_BASE=[('layer_height','0.16'),('enable_support','0'),('seam_position','back'),('wall_loops','3'),('sparse_infill_density','20%'),('brim_type','no_brim')]
+OVR_BASE=[('layer_height','0.16'),('enable_support','0'),('seam_position','back'),('wall_loops','3'),('sparse_infill_density','20%'),('brim_type','no_brim'),('flush_into_infill','1')]
 ms='<?xml version="1.0" encoding="UTF-8"?>\n<config>\n'
 for oid,name,path,comps,plate,px,py in main_objs:
     ms+=f'  <object id="{oid}">\n    <metadata key="name" value="{name}"/>\n    <metadata key="extruder" value="{comps[-1][1]["ext"]}"/>\n'

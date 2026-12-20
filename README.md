@@ -1,6 +1,6 @@
 # Bubu & Dudu – móc khoá Giáng Sinh in màu (Bambu Lab P2S + AMS 2 Pro)
 
-Thành phẩm: **`bubu_dudu_keychain.3mf`** (project Bambu Studio, bản v5.6.2).
+Thành phẩm: **`bubu_dudu_keychain.3mf`** (project Bambu Studio, bản v5.7: thiết kế giữ nguyên như v5.6.2, chỉ tối ưu nhựa và thời gian).
 Hướng dẫn chi tiết từng bước nằm trong **[`HUONG_DAN_IN_P2S.md`](HUONG_DAN_IN_P2S.md)**.
 
 ![Ảnh xem trước 2 bàn in](preview/anh_ban_in.png)
@@ -70,34 +70,82 @@ xem trong Bambu Studio sau khi bấm Slice.**
 
 | | Bàn 1 – Bubu + 2 đế | Bàn 2 – Dudu |
 |---|---|---|
-| Số lần đổi màu (AMS tự đổi) | khoảng 530 | khoảng 640 |
-| Thời gian chạy in (không tính đổi màu) | khoảng 1,5–3 h | khoảng 1,2–2,5 h |
-| Thời gian đổi màu (45–70 giây/lần) | khoảng 6,5–10 h | khoảng 8–12,5 h |
-| **Tổng** | **khoảng 8–13 giờ** | **khoảng 9–15 giờ** |
+| Số lần đổi màu (AMS tự đổi) | khoảng 480 | khoảng 555 |
+| Thời gian chạy in (không tính đổi màu) | khoảng 1,5–2,5 h | khoảng 1–2 h |
+| Thời gian đổi màu (45–70 giây/lần) | khoảng 6–9,5 h | khoảng 7–11 h |
+| **Tổng** | **khoảng 7,5–11,5 giờ** | **khoảng 8–12,5 giờ** |
 | Nhựa nằm trong sản phẩm | khoảng 50 g | khoảng 35 g |
-| Nhựa xả bỏ khi đổi màu | khoảng 100–230 g | khoảng 120–280 g |
+| Nhựa xả bỏ khi đổi màu | khoảng 90–210 g | khoảng 100–240 g |
 
-- **Hai bàn cộng lại khoảng 17–28 giờ**, tức khoảng một ngày rưỡi máy chạy. Phần lớn thời gian là đổi màu, vì mặt,
+- **Hai bàn cộng lại khoảng 16–24 giờ**, tức khoảng một ngày máy chạy. Phần lớn thời gian là đổi màu, vì mặt,
   áo, thắt lưng và dây đèn có nhiều màu trên cùng một lớp.
 - **Lượng nhựa xả bỏ nhiều hơn nhựa thành phẩm** (đây là đặc điểm chung của in nhiều màu với một đầu
   phun).
   - Mỗi cuộn nên còn ít nhất khoảng 150 g, nhất là **trắng, xanh dương, nâu sáng**.
-  - Có thể giảm lượng xả: vào nút *Flushing volumes* để giảm hệ số, hoặc bật *Flush into objects' infill*
-    trong cài đặt object. Đổi thì nên in thử, vì xả ít quá có thể làm màu trắng bị ám.
+  - Bản v5.7 đã tự giảm khoảng 90 lần đổi màu (xem mục *Tối ưu nhựa* bên dưới).
+  - Nếu muốn giảm thêm: vào nút *Flushing volumes* và hạ hệ số xuống khoảng 0,8. Nên in thử một mẩu trước,
+    vì xả ít quá thì phần trắng in ngay sau đen hay xanh có thể bị ám màu.
 - **Thời điểm máy dừng chờ thay cuộn** (tính từ lúc bắt đầu in):
 
   | Bàn | Z dừng | Sau khoảng |
   |---|---|---|
   | Bàn 1 | 19,72 | 2–3,5 h |
   | Bàn 2 | 6,76 | 1–1,5 h |
-  | Bàn 2 | 9,64 | 1,5–2,5 h |
-  | Bàn 2 | 13,80 | 2,5–4 h |
-  | Bàn 2 | 24,04 | 5–7,5 h |
-  | Bàn 2 | 43,88 | 6–9,5 h |
+  | Bàn 2 | 9,64 | 1,5–2 h |
+  | Bàn 2 | 13,80 | 2,5–3,5 h |
+  | Bàn 2 | 24,04 | 4–6 h |
+  | Bàn 2 | 43,88 | 5,5–8 h |
 
 - **Gợi ý lịch in:**
   - Bàn 1 bắt đầu vào buổi chiều. Thay cuộn 1 lần sau khoảng 2–3 giờ, rồi để máy chạy qua đêm.
-  - Bàn 2 bắt đầu buổi sáng, vì cả 5 lần dừng rơi vào khoảng 9 giờ đầu.
+  - Bàn 2 bắt đầu buổi sáng, vì cả 5 lần dừng rơi vào khoảng 8 giờ đầu.
+
+## Vì sao không in 2 bé chung 1 bàn?
+
+Đã tính thử theo từng lớp (`tools/combo.py`). Kết quả: **không in được**, và kể cả in được thì **cũng không
+nhanh hơn**.
+
+1. **Không đủ khay.**
+   - Nếu in chung, **78 trong 483 lớp** cần 5–6 màu **cùng lúc**:
+     - Z 2,9–5,2: giày + đế + chân;
+     - Z 10,1–14,4: thắt lưng, khoá vàng, dây đèn;
+     - Z 33,5–34,6 và 37,8: mặt;
+     - Z 53,5–58,1: gạc nâu đậm + mũ.
+   - AMS chỉ có 4 khay, mà máy chỉ dừng thay cuộn được **giữa hai lớp**, không thay được giữa một lớp.
+   - Hai bé dùng 9 màu khác nhau ở những độ cao khác nhau, nên lịch thay cuộn của bé này phá lịch của bé kia.
+2. **Đổi màu còn nhiều hơn.**
+   - Giả sử có 2 AMS (8 khay): in chung cần khoảng **1.120 lần đổi màu**, in riêng chỉ khoảng **1.035 lần**.
+   - In chung nhiều hơn khoảng 9 %, vì ở khoảng 190 lớp hai bé **không có màu nào chung** (ví dụ Bubu đang in
+     trắng/xanh, Dudu đang in nâu/đen). Mỗi lớp như vậy phải đổi màu thêm một lần.
+   - Thời gian chạy đầu in chỉ khoảng 1–2 giờ mỗi bàn; phần lớn thời gian là đổi màu. Vì vậy gộp bàn không
+     tiết kiệm được gì đáng kể.
+3. **Mẹo nếu muốn in nhiều bộ:**
+   - Đặt **2–3 con cùng một nhân vật** trên một bàn (ví dụ 2 Bubu): các con dùng chung màu ở mọi lớp nên số
+     lần đổi màu gần như không tăng, còn nhựa xả bỏ chia đều cho mỗi con.
+   - Dùng *Arrange* và giữ nguyên lớp 0,16 mm.
+
+## Tối ưu nhựa (v5.7)
+
+Phần lớn nhựa bị bỏ đi là **nhựa xả khi đổi màu**, không phải nhựa trong sản phẩm. Vì vậy cách tiết kiệm
+là **giảm số lần đổi màu** mà không đổi bề ngoài:
+
+- **Lõi thân bị áo che được in bằng màu áo.** Trước đây, ở những lớp phần thân bị áo hay mũ che kín hoàn
+  toàn, máy vẫn đổi sang màu da hay màu trắng chỉ để in lõi bên trong mà không ai nhìn thấy.
+  - Nay những lớp đó được cắt thành part riêng, in bằng màu đang in ở lớp đó:
+    - Bubu: trong mũ ở Z 49–51 và 57–59;
+    - Dudu: trong áo ở Z 6,6–9 và 15–23.
+  - Kết quả: **bớt khoảng 90 lần đổi màu (-8 %)**, nhanh hơn khoảng **1,2–1,8 giờ**, bớt khoảng **20–40 g nhựa
+    xả**.
+  - Đã so ảnh render trước và sau: **bên ngoài giống hệt nhau**. Có ảnh mặt cắt trong
+    `preview/toi_uu_mat_cat_*.png`.
+- **Xả vào lõi đế:** hai đế đen bật sẵn *Flush into objects' infill*, nên một phần nhựa xả được in vào lõi
+  đế thay vì bỏ đi. Lõi đế đen che kín nên không lộ màu.
+  - Không bật cho hai bé, vì lõi lẫn màu có thể ám qua lớp vỏ trắng.
+- **Những gì không cắt được:**
+  - Số lần đổi màu còn lại là bắt buộc để giữ đúng thiết kế: mặt, áo, thắt lưng và dây đèn có 3–4 màu trên
+    cùng một lớp.
+  - Muốn giảm mạnh hơn thì phải: thêm AMS thứ 2, hạ hệ số xả (in thử trước), hoặc in lớp 0,2 mm. Lớp 0,2 mm
+    nhanh hơn khoảng 20 % nhưng các nét mặt sẽ thô hơn, nên không khuyên dùng.
 
 ## Tin nhắn gửi chị (copy là dùng được)
 
@@ -107,8 +155,8 @@ xem trong Bambu Studio sau khi bấm Slice.**
 > Có 2 bàn: bàn 1 là Bubu + 2 cái đế đen, bàn 2 là Dudu. Vì AMS chỉ có 4 khay nên máy sẽ tự dừng để chị thay
 > cuộn: bàn 1 dừng 1 lần, bàn 2 dừng 5 lần. Bảng thay khay nào, cuộn gì em ghi trong file
 > HUONG_DAN_IN_P2S.md, chị thay xong bấm Resume là được.
-> Mỗi bàn chạy khoảng 8–15 tiếng (đổi màu nhiều nên lâu), xả bỏ khá nhiều nhựa, mỗi cuộn nên còn
-> khoảng 150 g. Bàn 2 nên in từ sáng vì mấy lần dừng nằm trong khoảng 9 tiếng đầu.
+> Mỗi bàn chạy khoảng 8–12 tiếng (đổi màu nhiều nên lâu), xả bỏ khá nhiều nhựa, mỗi cuộn nên còn
+> khoảng 150 g. Bàn 2 nên in từ sáng vì mấy lần dừng nằm trong khoảng 8 tiếng đầu.
 > In xong chị bẻ tấm lót mỏng dưới chân, gỡ support, rồi đặt bé lên đế lệch về phía mặt một chút và đẩy lùi
 > về sau tới khi chặt tay là khoá. Cảm ơn chị nhiều ❤️
 
@@ -120,4 +168,4 @@ xem trong Bambu Studio sau khi bấm Slice.**
 | `HUONG_DAN_IN_P2S.md` | Hướng dẫn in, gán khay AMS, thay cuộn, lắp đế |
 | `preview/` | Ảnh render từ chính file 3MF: mọi góc, cận cảnh, mặt cắt khoá đế, ảnh QC |
 | `Ref/` | File gốc dùng để lấy màu và hình |
-| `tools/` | Mã nguồn dựng file và các script kiểm tra (`fix56.py`, `audit*.py`, `timeest.py`, …) |
+| `tools/` | Mã nguồn dựng file và các script kiểm tra (`fix56.py`, `hidecol.py`, `audit*.py`, `timeest.py`, `combo.py`, …) |
