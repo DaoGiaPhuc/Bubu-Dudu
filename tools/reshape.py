@@ -35,7 +35,29 @@ for n in ['bubu','dudu']:
         mv=np.zeros(len(V),bool); mv[T[fl].ravel()]=True; mv=(A@mv.astype(float)>0)|mv; mv&=free
         avg=(A@V)/deg[:,None]; V[mv]=0.5*V[mv]+0.5*avg[mv]
         uv,_,dr=sph(V[mv]); V[mv]=ctr+dr*f(uv)[:,None]       # back onto the fitted surface
+    # ---- crisp, solid face paint: rebuild outlines and cut the mesh along them ----
+    import sys; sys.path.insert(0,'tools'); import facepaint as fp
+    V0=C[n]['V'].astype(np.float64); cen0=V0[T].mean(1); front=(cen0[:,1]-ctr[1])<0
+    second=(np.isin(c,['pink','tongue']) if n=='bubu' else (c=='orange'))&feat&front
+    fmask=feat&front
+    FL=fp.build_fields(V0,T,None,ctr,fmask,second); print('  shapes',FL['info'])
+    def region(X):
+        q=X-ctr; uv=fp.proj(X,ctr); hi=FL['lo']+np.array(FL['F1'].shape)*fp.PX
+        return (q[:,1]<0)&(X[:,2]>27.0)&(X[:,2]<49.5)&(uv>FL['lo']+0.05).all(1)&(uv<hi-0.05).all(1), uv
+    lab=np.array(c,dtype=object)
+    for key in ('F1','F2'):
+        rg,uv=region(V); g=np.ones(len(V)); g[rg]=fp.sample(FL[key],FL['lo'],uv[rg])
+        V,T,par,nn=fp.cut(V,T,g); lab=lab[par]; free=np.r_[free,np.zeros(nn,bool)]
+    cen=V[T].mean(1); rg,uv=region(cen)
+    f1=fp.sample(FL['F1'],FL['lo'],uv[rg]); f2=fp.sample(FL['F2'],FL['lo'],uv[rg])
+    base='white' if n=='bubu' else 'dudu_body'; sec='pink' if n=='bubu' else 'orange'
+    featlabs=['black','pink','tongue'] if n=='bubu' else ['black','orange']
+    old=lab[rg]; new=np.where(f2<0,sec,np.where(f1<0,'black',np.where(np.isin(old,featlabs),base,old)))
+    lab[rg]=new; print('  tris',len(T),'relabelled',int((old!=new).sum()))
+    cen=V[T].mean(1)
     if n=='bubu':
+        feat=np.isin(lab,['black','pink','tongue'])&(cen[:,2]>28)&(cen[:,2]<48)
+        c=lab
         eyes=feat&(c=='black'); mx=cen[feat,0].mean()
         ex=[cen[eyes&(cen[:,0]<mx),0].mean(),cen[eyes&(cen[:,0]>mx),0].mean()]
         shift=P[n]['cx']-np.mean(ex); info['bubu_shift']=float(shift)
@@ -43,5 +65,5 @@ for n in ['bubu','dudu']:
     else:
         cy=P[n]['cy']; wz=ss(29,38,V[:,2])*(1-ss(47,58.5,V[:,2])); wy=ss(-1,13,V[:,1]-cy)
         V[:,1]+=2.6*wz*wy
-    out[n]=dict(V=V,T=T,free=C[n]['free'])
+    out[n]=dict(V=V,T=T,free=np.r_[C[n]['free'],np.zeros(len(V)-len(C[n]['free']),bool)],lab=np.asarray(lab if n=='dudu' else c,dtype=object))
 pickle.dump(out,open('clean.pkl','wb')); pickle.dump(info,open('reshape.pkl','wb'))

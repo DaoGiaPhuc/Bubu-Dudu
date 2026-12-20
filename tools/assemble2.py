@@ -19,7 +19,7 @@ def parts(name):
         out.insert(0,('Khoa_that_lung (vang)','Y',bV,bT,None))
         out.append(('Moc_khoa (den)','K',*sub('Bubu_black',[1],(SH,0,0)),None))
         out.append(('Chom_bong_mu (trang)','W',*sub('Bubu_white',[8],(SH,0,0)),None))
-        c=cls['bubu']; paint=np.full(len(c),'',object)
+        c=C['bubu']['lab'] if 'lab' in C['bubu'] else cls['bubu']; paint=np.full(len(c),'',object)
         paint[c=='black']='K'; paint[np.isin(c,['pink','tongue'])]='PK'
         out.append(('Bubu_than','W',C['bubu']['V'],C['bubu']['T'],paint))
     else:
@@ -55,7 +55,7 @@ def parts(name):
             else: k='BL'
             print('bulb',k,round(zlo,2),round(zhi,2))
             out.append(('Bong_den_'+k,k,bV,bT,None))
-        c=cls['dudu']; paint=np.full(len(c),'',object)
+        c=C['dudu']['lab'] if 'lab' in C['dudu'] else cls['dudu']; paint=np.full(len(c),'',object)
         paint[c=='black']='K'; paint[c=='dark_brown']='DB'; paint[c=='orange']='OR'
         out.append(('Dudu_than','BR',C['dudu']['V'],C['dudu']['T'],paint))
     return out

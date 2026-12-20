@@ -16,6 +16,10 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
   khóa thắt lưng và nút áo nằm đúng giữa (cả Dudu cũng vậy). Mũ Bubu giữ nguyên kiểu cũ, chỉ xoá
   nếp gấp xéo. Gạc Dudu mọc ra từ băng đô xanh. Đầu Dudu tròn đầy ra phía sau giống Bubu. Dây đèn
   có thêm bóng **vàng** ở hai đầu dây.
+- **Chỉnh sửa v5.2:** phần tô màu mặt được dựng lại cho **kín và sắc nét**. Mắt và má là hình elip
+  đặc, miệng giữ đúng thiết kế nhưng viền mượt, không còn chấm trắng sót hay răng cưa theo tam giác.
+  Lưới được cắt đúng theo đường viền nên ranh giới màu khi in là đường cong liền. Mặt trên mũ Bubu
+  được làm mượt thêm (hết các vết lõm nhỏ), vẫn giữ nguyên dáng mũ và đuôi mũ.
 - **Bàn in 1 = Bubu**, **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để đổi cuộn đã đặt sẵn ở đúng lớp.
 - Cài đặt riêng của từng object: lớp 0,16 mm, 3 vòng tường, support dạng tree (auto),
   đường nối (seam) dời ra sau lưng để không lộ trên mặt.

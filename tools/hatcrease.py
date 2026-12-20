@@ -23,9 +23,18 @@ for it in range(IT):                      # Taubin (lambda/mu) keeps volume whil
     for lam in ((0.5,) if MODE=="lap" else (0.5,-0.53)):
         L=(A@V)/deg[:,None]-V; V+= (lam*w)[:,None]*L
 wg=(hd>0.2).astype(float)                    # light Taubin pass over the whole outer surface: removes facets
-for it in range(140):
+GIT=int(sys.argv[4]) if len(sys.argv)>4 else 140
+for it in range(GIT):
     for lam in (0.5,-0.53):
         L=(A@V)/deg[:,None]-V; V+=(lam*wg)[:,None]*L
+# fairing: minimise |L V'|^2 + a|V'-V|^2 on the outer surface -> removes 2-5 mm dents, keeps the 10+ mm shape
+ALPHA=float(sys.argv[5]) if len(sys.argv)>5 else 0.003
+if ALPHA>0:
+    import scipy.sparse.linalg as spl
+    Lu=sp.eye(len(V))-sp.diags(1/deg)@A
+    a=np.where(hd>0.2,ALPHA,1e4)
+    M=(Lu.T@Lu+sp.diags(a)).tocsc(); fac=spl.splu(M)
+    V=np.stack([fac.solve(a*V[:,k]) for k in range(3)],1)
 print('moved max',np.abs(V-hat[0]).max().round(2),'verts in strip',(w>0).sum())
 V[:,0]+=S
 # fur brim (v4 recipe, moved with the head), trimmed where it runs inside the drooping tail (no poking 'horn')
