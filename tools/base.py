@@ -1,25 +1,33 @@
-# Detachable, locking stand.
+# Detachable, locking stand (v5.6).
 # - The figure is cut off just above its old base disc (a whole number of 0.16 mm layers, so every
 #   colour-change pause only moves down and stays on a layer boundary).
-# - Each foot gets a TAPERED SLIDING DOVETAIL channel in its sole: closed at the front (hard stop, nothing
-#   visible from the front), open at the back. The base carries two matching rails.
-#   Fit: set the figure ~6 mm behind its spot, push it forward until it stops. The dovetail undercut keeps
-#   it from lifting or tipping; the taper wedges it snug exactly at the stop.
+# - Each foot gets a SELF-LOCKING TAPERED DOVETAIL channel in its sole: closed at the front (face side),
+#   open at the back. The base carries two matching rails.
+#   Rail and channel share the SAME taper (half width grows RATE mm per mm toward the back), so the fit
+#   only tightens in the last millimetre: insert from the FRONT (figure set ~7-10 mm toward its face, heels
+#   just ahead of the rails) and push it BACK until it wedges. Nominal zero clearance is reached
+#   ~0.5-1 mm before the hard stop; a print that comes out tighter/looser only moves the seat a little
+#   (0.1 mm of size error -> 0.1/RATE mm of travel) instead of jamming or rattling.
+#   The taper half angle (atan RATE ~ 3.4 deg) is below the PLA friction angle, so the wedge holds by itself
+#   and the undercut flanks pull the soles down onto the base.
 # - The base is wide (dia 43 mm) and centred under the figure's centre of mass.
-# Printability: rail flanks lean ~18 deg from vertical (no support), channel roof is a ~4.3 mm bridge,
-# channel mouth is chamfered against elephant's foot.
+# Printability: rail flanks lean 25 deg from vertical (no support); the channel roof gets a 50 deg gable in fix56.py (roof step) above
+# 0.3 mm head-room, so it needs no bridge; the channel mouth is chamfered against elephant's foot.
 import numpy as np, manifold3d as mf
 from shapely.geometry import Polygon, LineString
 from shapely.ops import polylabel
 
 CUTS = dict(bubu=2.24, dudu=2.08)  # old base tops: Bubu 2.128, Dudu 2.0 -> next multiple of 0.16 above
 CUT = 2.08
-# dovetail (half widths, mm)
-DT_WB, DT_WT, DT_H = 1.4, 2.0, 1.8     # rail: 2.8 wide at the root, 4.0 at the top, 1.8 high (0.6 undercut each side)
-DT_TAPER = 0.15                         # rail/channel half width shrinks by this much at the leading (front) end
-CLR_S, CLR_T = 0.12, 0.2                # side / top clearance at the home position
+# dovetail (half widths, mm, at the back end y1 of the rail)
+DT_WB, DT_WT, DT_H = 1.25, 2.0, 1.6    # rail: 2.5 wide at the root, 4.0 at the top, 1.6 high (0.75 undercut each side)
+RATE = 0.07                             # half-width taper per mm of length (rail and channel identical)
+CLR0 = 0.045                            # side clearance (per side) at the hard stop for a perfect print.
+# FDM mating parts usually come out ~0.05-0.1 mm/side tighter than drawn, so a typical print wedges
+# (zero clearance) ~0.5-1 mm before the stop; seat = (error - CLR0) / RATE
+CLR_T = 0.3                             # roof head-room above the rail
 MOUTH = 0.3                             # chamfer at the channel mouth (first-layer squish)
-WALL_F, BACK_IN = 1.6, 0.4              # front wall ahead of the stop; rail ends this far inside the foot's back
+WALL_F, BACK_IN = 1.3, 0.25              # front wall ahead of the stop; rail ends this far inside the foot's back
 BASE_R, BASE_T = 21.5, 3.5
 
 def to_manifold(V, T, fid=None):
@@ -37,12 +45,17 @@ def revolve(profile, segs=96):
 
 def hull(pts): return mf.Manifold.hull_points(np.asarray(pts, np.float64))
 
-def tapered_prism(x, y0, y1, z0, z1, hw0, hw1, taper):
-    """trapezoid section in x-z (half width hw0 at z0, hw1 at z1), running y0 (front, narrowed by taper) -> y1"""
+def prism(x, ya, yb, z0, z1, hw0a, hw1a, hw0b, hw1b):
+    """trapezoid section in x-z (half widths hw0 at z0, hw1 at z1) given at ya and yb; hull between"""
     P = []
-    for y, d in ((y0, taper), (y1, 0.0)):
-        P += [(x - hw0 + d, y, z0), (x + hw0 - d, y, z0), (x - hw1 + d, y, z1), (x + hw1 - d, y, z1)]
+    for y, h0, h1 in ((ya, hw0a, hw1a), (yb, hw0b, hw1b)):
+        P += [(x - h0, y, z0), (x + h0, y, z0), (x - h1, y, z1), (x + h1, y, z1)]
     return hull(P)
+
+def dt_half(z, y, f, extra=0.0):
+    """rail half width at height z above the base top / sole, at y (figure coords), for foot f"""
+    sl = (DT_WT - DT_WB) / DT_H
+    return DT_WB + sl * z - RATE * (f['y1'] - y) + extra
 
 def feet_info(M, z0, z1):
     """per foot: centre x (deepest point of the sole region kept over the channel height) and the
@@ -74,17 +87,16 @@ def cut_body(V, T, paint, foot_paint, CUT=CUT):
     feet = feet_info(M, CUT, CUT + DT_H + CLR_T + 0.2)
     cutters = []
     for f in feet:
-        hw_top = DT_WT + CLR_S
-        assert f['inr'] >= hw_top + 1.0, f"foot too narrow for the channel: {f['inr']:.2f}"
+        assert f['inr'] >= DT_WT + 1.0, f"foot too narrow for the channel: {f['inr']:.2f}"
         y0 = f['front'] + WALL_F; f['y0'] = y0; f['y1'] = f['back_min'] - BACK_IN
         assert f['y1'] - y0 > 3.0, 'channel too short'
-        sl = (DT_WT - DT_WB) / DT_H                                  # flank slope (half width per mm)
-        z0, z1 = CUT - 1.0, CUT + DT_H + CLR_T
-        hw0 = DT_WB + CLR_S - sl * 1.0                               # extended 1 mm below the sole
-        hw1 = DT_WB + CLR_S + sl * (DT_H + CLR_T)
-        cutters.append(tapered_prism(f['x'], y0, f['back_max'] + 3.0, z0, z1, hw0, hw1, DT_TAPER))
-        # mouth chamfer
-        cutters.append(tapered_prism(f['x'], y0, f['back_max'] + 3.0, CUT - 1.0, CUT + MOUTH, DT_WB + CLR_S + MOUTH + 1.0, DT_WB + CLR_S, DT_TAPER))
+        ya, yb = y0, f['back_max'] + 3.0
+        za, zb = -1.0, DT_H + CLR_T                                  # relative to the sole
+        h = lambda z, y: dt_half(z, y, f, CLR0)
+        cutters.append(prism(f['x'], ya, yb, CUT + za, CUT + zb, h(za, ya), h(zb, ya), h(za, yb), h(zb, yb)))
+        # mouth chamfer (45 deg, MOUTH wide at the sole)
+        m = lambda y: h(0, y)
+        cutters.append(prism(f['x'], ya, yb, CUT - 1.0, CUT + MOUTH, m(ya) + MOUTH + 1.0, m(ya), m(yb) + MOUTH + 1.0, m(yb)))
     M = M - mf.Manifold.batch_boolean(cutters, mf.OpType.Add)
     V2, T2, m = from_manifold(M)
     fid = np.asarray(m.face_id).astype(np.int64)
@@ -92,12 +104,13 @@ def cut_body(V, T, paint, foot_paint, CUT=CUT):
     tz = V2[T2][:, :, 2]; cen = V2[T2].mean(1)
     new = np.all(np.abs(tz - CUT) < 1e-3, axis=1)                    # sole cap
     for f in feet:                                                    # channel faces
-        new |= (np.abs(cen[:, 0] - f['x']) < DT_WT + CLR_S + MOUTH + 0.1) & (cen[:, 2] < CUT + DT_H + CLR_T + 0.05) & (cen[:, 1] > f['y0'] - 0.05)
+        new |= (np.abs(cen[:, 0] - f['x']) < DT_WT + 0.6 + MOUTH + 0.1) & (cen[:, 2] < CUT + DT_H + CLR_T + 0.05) & (cen[:, 1] > f['y0'] - 0.05)
     p2[new] = foot_paint
     return V2, T2, p2, feet
 
-def make_base(feet, cx, cy):
-    """base centred at (cx, cy) in figure coordinates (feet given in figure coordinates, sole at z=0)"""
+def make_base(feet, cx, cy, extra=0.0):
+    """base centred at (cx, cy) in figure coordinates (feet given in figure coordinates, sole at z=0).
+    extra: grow the rails' half width (tolerance studies only)"""
     r = 1.0
     prof = [(0, 0), (BASE_R - 0.4, 0), (BASE_R, 0.4), (BASE_R, BASE_T - r)]
     for a in np.linspace(0, np.pi / 2, 10)[1:]:
@@ -106,9 +119,10 @@ def make_base(feet, cx, cy):
     B = revolve(prof, 240).translate((cx, cy, 0))
     rails = []
     for f in feet:
-        z0, z1 = BASE_T - 0.3, BASE_T + DT_H
-        sl = (DT_WT - DT_WB) / DT_H
-        rails.append(tapered_prism(f['x'], f['y0'], f['y1'], z0, z1, DT_WB - sl * 0.3, DT_WT, DT_TAPER))
+        za, zb = -0.3, DT_H
+        h = lambda z, y: dt_half(z, y, f, extra)
+        ya, yb = f['y0'], f['y1']
+        rails.append(prism(f['x'], ya, yb, BASE_T + za, BASE_T + zb, h(za, ya), h(zb, ya), h(za, yb), h(zb, yb)))
     B = B + mf.Manifold.batch_boolean(rails, mf.OpType.Add)
     V, T, _ = from_manifold(B)
     return V, T

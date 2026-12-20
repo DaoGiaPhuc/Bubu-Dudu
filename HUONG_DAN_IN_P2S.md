@@ -27,23 +27,38 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
 - **Chỉnh sửa v5.3:** gạc Dudu được đặt **đúng giữa bề rộng băng đô** và cắm sâu vào băng (không
   còn chìa ra mép). Móc treo được dời **ngay trên tâm đầu** nên khi treo gần như thẳng đứng
   (lệch khoảng 1–2°, trước đây 6–9°).
-- **Chỉnh sửa v5.5 (gáy Dudu + đế tháo lắp):**
-  - Gáy Dudu được bo tròn liền một đường cong (trước đây có mặt phẳng và gờ nên trông vuông).
-    Bubu giữ nguyên.
-  - Cả hai bé có **đế rời màu đen**, tròn **Ø43 mm**, dày 3,5 mm, mép trên bo tròn, mép dưới vát 0,4 mm.
-    Tâm đế đặt **ngay dưới trọng tâm** của từng bé nên đứng rất vững.
-  - **Cơ chế khoá:** mỗi bàn chân có một **rãnh đuôi én** (dovetail) khoét sẵn ở đế giày. Mặt đế có
-    hai **ray đuôi én** tương ứng: chân ray rộng 2,8 mm, đỉnh rộng 4,0 mm, cao 1,8 mm, thu hẹp dần về
-    phía trước (côn 0,15 mm). Rãnh có khe hở 0,12 mm mỗi bên và 0,2 mm ở trên, miệng rãnh vát 0,3 mm.
-  - Đầu rãnh phía mặt (phía trước) là **chặn cứng**. Vì ray thu côn nên càng đẩy tới càng khít,
-    và bé không thể nhấc lên hay nghiêng đổ khỏi đế.
-  - Mọi mặt treo ≤ 45° nên đế, ray và rãnh **in không cần support**.
+- **Chỉnh sửa v5.5 (gáy Dudu + đế tháo lắp):** gáy Dudu được bo tròn liền một đường cong. Cả hai bé có
+  **đế rời màu đen** tròn **Ø43 mm**, dày 3,5 mm, tâm đế đặt ngay dưới trọng tâm của từng bé.
+- **Chỉnh sửa v5.6 (in chắc, sạch, không lỗi):** sửa toàn bộ 16 rủi ro tìm thấy khi kiểm tra file v5.5.
+  - **Khoá đế mới (đuôi én côn tự khoá):** ray trên đế và rãnh dưới đế giày có **cùng độ côn**
+    (mỗi bên rộng thêm 0,07 mm cho mỗi mm chiều dài). Ray cao 1,6 mm, chân 2,5 mm, đỉnh 4,0 mm.
+    Rãnh **kín ở phía mặt** (chặn cứng) và **mở ở phía lưng**. Góc côn khoảng 3,4°, nhỏ hơn góc ma sát
+    của PLA, nên khi đẩy vào là tự kẹt chặt, không lỏng lắc. Nếu in hơi chật hay hơi lỏng thì bé chỉ
+    dừng sớm hay muộn hơn chút ít chứ không bị kẹt cứng.
+  - **Trần rãnh dạng mái nhọn 50°:** không còn mặt trần phẳng cần bắc cầu hay cần support bên trong
+    rãnh. Tường quanh rãnh mỏng nhất là 1,18 mm.
+  - **Tấm lót in (`Tam_lot_in`, bỏ sau khi in):** tấm mỏng 0,52 mm bao quanh hai bàn chân (và hai đầu
+    dây đèn của Dudu). Tấm cách chân 0,5 mm, nối với chân bằng các **cầu bẻ nhỏ 0,6 mm**. Tấm giúp bám
+    bàn in tốt hơn brim mà không dính vào miệng rãnh đuôi én. **Brim đã tắt.**
+  - **Lấp đầy tự đỡ, không cần support** ở những chỗ trước đây support sẽ chạm vào mặt hay da:
+    - dưới vành lông mũ Bubu (khối trắng dốc 50°);
+    - khoang rỗng kín trong mũ Bubu (khối xanh 1,9 cm³), giúp chân móc treo chắc hơn hẳn;
+    - mút hai đầu băng đô Dudu (vát xanh 48°, phẳng sắc, nằm gọn dưới mút băng).
+    Đã kiểm tra: **không còn điểm support nào chạm lên phần tô màu mặt** (mắt, miệng, má) của cả hai bé.
+  - **Lỗ móc treo hình giọt nước** (đỉnh nhọn 45°): in đẹp không cần support. Thanh trên lỗ dày 2,0 mm.
+  - **Gạc Dudu:** sửa các khối cầu bị lộn mặt trong lưới gốc nên đầu gạc tròn, kín. Gạc tự đứng, không
+    cần support.
+  - **Lưới:** toàn bộ 34 part đều kín nước (watertight, manifold). Đã giảm số tam giác từ 5,0 triệu
+    xuống 2,2 triệu với sai lệch ≤ 0,016 mm (nhỏ hơn rất nhiều so với lớp in 0,16 mm). File nhẹ còn 29 MB.
+  - Xoá các vệt màu vụn 1 lớp ở mép giày Bubu. Có thêm ảnh xem trước cho từng bàn in trong Bambu Studio.
 - **Bàn in 1 = Bubu + 2 đế đen** (`De_Bubu`, `De_Dudu`), **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để
   đổi cuộn đã đặt sẵn ở đúng lớp.
-- Hai bé in **đứng trên hai bàn chân** (đế đã tách riêng), có sẵn brim ngoài 5 mm để bám bàn.
-  Chiều cao khi lắp lên đế: Bubu khoảng 80,7 mm, Dudu khoảng 74,3 mm.
-- Cài đặt riêng của từng object: lớp 0,16 mm, 3 vòng tường, support dạng tree (auto),
-  đường nối (seam) dời ra sau lưng để không lộ trên mặt.
+- Hai bé in **đứng trên hai bàn chân**, trên tấm lót in. Chiều cao khi lắp lên đế: Bubu khoảng
+  80,8 mm, Dudu khoảng 74,4 mm.
+- Cài đặt riêng đã lưu trong từng object (Bambu Studio tự áp dụng):
+  - **Hai bé:** lớp 0,16 mm, 3 vòng tường, infill 15 %, support **tree (auto)** với góc 30°, seam ở
+    sau lưng, không brim.
+  - **Đế:** lớp 0,16 mm, 3 vòng tường, infill 20 %, không support, không brim.
 
 ## 1. Danh sách filament trong project (theo thứ tự)
 
@@ -59,9 +74,15 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
 | 8 | Cam | `#E9A450` | Má Dudu |
 | 9 | Nâu đậm | `#6B4226` | Gạc và lòng tai Dudu |
 
-Khi mở file: chọn máy **Bambu Lab P2S 0.4 nozzle** và profile **0.16mm High Quality @BBL P2S**.
+Khi mở file: chọn máy **Bambu Lab P2S 0.4 nozzle** và profile **0.16mm High Quality @BBL P2S**,
+filament **Bambu PLA Basic** (hoặc PLA bất kỳ).
 **Giữ lớp 0,16 mm** (đã đặt sẵn trong từng object): các lệnh dừng được tính đúng theo lớp 0,16 mm.
-Nếu Bambu Studio chưa tự tạo đủ 9 filament, bấm **+** ở mục Filament cho đủ 9 và đặt màu theo bảng trên.
+
+File **cố ý không kèm** bộ cài đặt máy/filament (project settings). Nếu nhúng một bộ cài đặt không đầy đủ,
+Bambu Studio sẽ lấy giá trị mặc định chung cho G-code khởi động, nhiệt độ và giới hạn tốc độ, rất dễ sai
+với P2S. Để Bambu Studio dùng profile chính hãng của P2S là an toàn nhất. Nếu Bambu Studio chưa tự tạo
+đủ 9 filament, bấm **+** ở mục Filament cho đủ 9 và đặt màu theo bảng trên (thứ tự quan trọng, vì mỗi
+part đã được gán sẵn số filament).
 
 ## 2. Bàn in 1 – Bubu + 2 đế đen (đúng 100% màu, dừng 1 lần)
 
@@ -108,22 +129,49 @@ Các lần dừng (máy tự dừng, thay cuộn rồi bấm Resume):
 Nếu sau này có thêm AMS thứ 2, chỉ cần đổi màu filament của các part `Khoa_that_lung` và
 `Bong_den` trong Bambu Studio là in đúng 100% màu.
 
-## 4. Lắp và tháo đế
+## 4. Sau khi in: bỏ tấm lót
 
-1. Gỡ brim ở chân bé, dùng dao gọt nhẹ nếu còn ba-via ở miệng rãnh dưới đế giày.
-2. Xoay bé **cùng hướng với đế**: mặt bé quay về phía đầu hẹp của ray.
-3. Đặt bé lên đế **lùi về sau khoảng 6 mm** sao cho miệng rãnh ôm vào đuôi ray.
-4. **Đẩy bé về phía trước** cho tới khi chạm chặn. Lúc này bé đã khoá cứng.
-5. **Tháo:** đẩy ngược bé về phía sau rồi nhấc lên.
+1. Bẻ nhẹ tấm lót mỏng quanh chân (các cầu nối chỉ 0,6 mm, bẻ là rời). Dùng dao gọt phần cầu còn sót ở mép
+   đế giày cho phẳng.
+2. Gỡ support dạng tree. Support chỉ nằm ở mặt dưới các chi tiết nhô ra, **không chạm lên mặt**:
+   - dưới cằm (đỡ trên cổ áo);
+   - dưới gấu áo (đỡ trên chân);
+   - khóa thắt lưng;
+   - quả bông đuôi mũ Bubu;
+   - tay và dây đèn của Dudu;
+   - khe nhỏ giữa hai chân;
+   - một chấm nhỏ ở đỉnh tai Dudu.
+3. Kiểm tra miệng rãnh dưới mỗi đế giày. Nếu còn ba-via, gọt nhẹ.
 
-Nếu lắp quá chặt (do máy đùn hơi dư), chà nhẹ hai bên ray bằng giấy nhám 400. Nếu muốn ray chắc hơn
-nữa, có thể tăng số vòng tường của object đế lên 4.
+**Vì sao cằm vẫn dùng support:** đã thử lấp đầy dưới cằm để khỏi cần support, nhưng khối lấp làm biến dạng
+dáng đầu (thành hình phễu) và lem màu nâu/trắng xuống cổ áo. Vì vậy giữ support tree ở cằm. Support chỉ
+đỡ ở vành dưới cằm, nằm khuất phía dưới.
 
-## 5. Mẹo
+## 5. Lắp và tháo đế
+
+Ray trên đế có đầu hẹp ở phía trước (phía mặt bé) và đầu rộng ở phía sau.
+
+1. Xoay bé **cùng hướng với đế**: mặt bé quay về phía đầu hẹp của ray.
+2. Đặt bé lên đế **lệch về phía trước (phía mặt) khoảng 10 mm (Bubu) / 7 mm (Dudu)**, sao cho gót giày nằm
+   ngay trước đầu ray và miệng rãnh (mở ở gót) thẳng hàng với ray.
+3. **Đẩy bé lùi về phía sau (phía lưng)**: ray trượt vào rãnh. Đẩy tới khi **chặt tay**; lúc này bé đã khoá
+   cứng, không nhấc lên hay nghiêng đổ được.
+4. **Tháo:** giữ đế, **đẩy bé về phía trước (phía mặt)** cho ray trượt ra, rồi nhấc lên.
+
+Mô phỏng độ khít (`tools/audit_lock.py`):
+- In đúng kích thước: bé vào hết 8,0 mm ray (Bubu) / 5,7 mm (Dudu) và chạm chặn.
+- In chật hơn 0,1 mm mỗi bên: bé vẫn khoá chặt, chỉ dừng sớm hơn khoảng 0,9 mm.
+
+Nếu quá chặt, chà nhẹ hai bên ray bằng giấy nhám 400.
+
+Dây đèn của Dudu: hai đầu dây có chân phẳng chạm bàn in (để không treo lơ lửng khi in). Khi lắp lên đế,
+hai đầu dây nằm ngoài mép đế, cách mặt bàn khoảng 3,5 mm, không chạm đế.
+
+## 6. Mẹo
 
 - Lúc máy đang dừng, khay cần đổi không nạp filament vào đầu in nên có thể rút cuộn ra.
   Nếu dùng cuộn không có RFID, hãy chọn lại loại PLA và màu cho khay đó trên màn hình máy.
-- Hai đầu dây đèn của Dudu được kéo xuống chạm mặt bàn in để không treo lơ lửng; khi lắp lên đế, chúng tựa lên mép đế.
-  Support dạng tree (đã bật sẵn) vẫn cần cho phần tay và dây.
+- Ước tính số lần đổi màu: Bubu khoảng 520, Dudu khoảng 640 (in nhiều màu nên thời gian in dài; đó là
+  bình thường với AMS).
 - Ảnh xem trước nằm trong thư mục `preview/` (ảnh render từ chính file 3MF, mọi góc).
-- Mã nguồn tạo file nằm trong thư mục `tools/` (đọc màu từ các file Ref, làm sạch thân, may trang phục theo thân, dựng project Bambu, mô phỏng từng lớp).
+- Mã nguồn tạo file nằm trong thư mục `tools/` (đọc màu từ các file Ref, làm sạch thân, may trang phục theo thân, dựng project Bambu, mô phỏng từng lớp, các bước sửa lỗi v5.6 `fix56.py`, `vfill.py`, `band3.py`, `decim.py` và các script kiểm tra `audit*.py`, `rb_check.py`).

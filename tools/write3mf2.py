@@ -43,7 +43,7 @@ z.writestr('3D/_rels/3dmodel.model.rels','<?xml version="1.0" encoding="UTF-8"?>
 z.writestr('_rels/.rels','<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n <Relationship Target="/Metadata/plate_1.png" Id="rel-2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail"/>\n</Relationships>\n')
 z.writestr('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n <Default Extension="png" ContentType="image/png"/>\n <Default Extension="gcode" ContentType="text/x.gcode"/>\n <Default Extension="config" ContentType="text/xml"/>\n <Default Extension="xml" ContentType="text/xml"/>\n</Types>\n')
 # model_settings with per-object print overrides (safe subset)
-OVR=[('layer_height','0.16'),('enable_support','1'),('support_type','tree(auto)'),('support_threshold_angle','30'),('seam_position','back'),('wall_loops','3'),('sparse_infill_density','15%'),('brim_type','outer_only'),('brim_width','5')]
+OVR=[('layer_height','0.16'),('enable_support','1'),('support_type','tree(auto)'),('support_threshold_angle','30'),('seam_position','back'),('wall_loops','3'),('sparse_infill_density','15%'),('brim_type','no_brim')]
 OVR_BASE=[('layer_height','0.16'),('enable_support','0'),('seam_position','back'),('wall_loops','3'),('sparse_infill_density','20%'),('brim_type','no_brim')]
 ms='<?xml version="1.0" encoding="UTF-8"?>\n<config>\n'
 for oid,name,path,comps,plate,px,py in main_objs:
@@ -69,5 +69,5 @@ for pl in (1,2):
         e=list(swaps.values())[-1]; cg+=lay(zv,e,FIL[e-1][1],msg)
 cg+='<mode value="MultiExtruder"/>\n</plate>\n</custom_gcodes_per_layer>\n'
 z.writestr('Metadata/custom_gcode_per_layer.xml',cg)
-for f in sys.argv[2:]: z.write(f,'Metadata/'+os.path.basename(f))
+for i,f in enumerate(sys.argv[2:],1): z.write(f,'Metadata/plate_%d.png'%i)   # thumbnails must be named plate_<n>.png
 z.close(); print('wrote',OUT,os.path.getsize(OUT)/1e6,'MB')
