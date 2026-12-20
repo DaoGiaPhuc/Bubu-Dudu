@@ -5,7 +5,8 @@ from shapely.ops import unary_union
 sys.path.insert(0,'tools'); import base as BASE
 D=pickle.load(open(os.environ.get('BASEP','parts2.pkl'),'rb'))
 STEPS=os.environ.get('STEPS','all')
-def on(s): return STEPS=='all' or s in STEPS.split(',')
+OPT_IN={'roof','ridge'}   # gable channel roof + rail ridge: tried in v5.6/v5.6.1, kept OFF by request (plain dovetail, flat ceiling)
+def on(s): return (STEPS=='all' and s not in OPT_IN) or s in STEPS.split(',')
 def M(V,T):
     m=mf.Manifold(mf.Mesh(vert_properties=np.ascontiguousarray(V,np.float32),tri_verts=np.ascontiguousarray(T,np.uint32)))
     assert m.status()==mf.Error.NoError, m.status(); return m
@@ -234,8 +235,10 @@ if on('band'):
 # ---------- F10: shoe-paint boundary specks on Bubu (one-layer slivers at z 2.6 white / 4.04 black) ----------
 if on('specks'):
     b=[p for p in D['bubu'] if p['name']=='Bubu_than'][0]
+    from zsplit import split_z   # long cut-body triangles cross the shoe line: split them at z 3.10 so the paint can stop there
+    b['V'],b['T'],b['paint']=split_z(b['V'],b['T'],b['paint'] if b['paint'] is not None else np.zeros(len(b['T']),np.int64),3.10)
     pa=np.where(b['paint']==0,b['ext'],b['paint']); t=b['V'][b['T']]; c=t.mean(1); zmn=t[:,:,2].min(1); zmx=t[:,:,2].max(1)
-    w2b=(pa==1)&(zmn<2.70)&(c[:,2]<3.3)&(c[:,2]>1.0); b2w=(pa==3)&(zmx>3.95)&(c[:,2]<6.0)
+    w2b=(pa==1)&(zmn<2.70)&(c[:,2]<3.3)&(c[:,2]>1.0); b2w=((pa==3)&(zmx>3.95)&(c[:,2]<6.0))|((pa==3)&(c[:,2]>3.10)&(c[:,2]<6.0))   # shoe-top tips above the 3.10 split line
     b['paint']=b['paint'].copy(); b['paint'][w2b]=3; b['paint'][b2w]=0
     log.append(f'specks bubu: {w2b.sum()} white->black below z2.75, {b2w.sum()} black->white above z3.85 (shoe top edge)')
 # ---------- F14: error-controlled decimation (paint borders locked), deviation <= 0.02 mm ----------

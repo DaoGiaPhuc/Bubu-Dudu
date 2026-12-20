@@ -35,12 +35,10 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
     Rãnh **kín ở phía mặt** (chặn cứng) và **mở ở phía lưng**. Góc côn khoảng 3,4°, nhỏ hơn góc ma sát
     của PLA, nên khi đẩy vào là tự kẹt chặt, không lỏng lắc. Nếu in hơi chật hay hơi lỏng thì bé chỉ
     dừng sớm hay muộn hơn chút ít chứ không bị kẹt cứng.
-  - **Trần rãnh dạng mái nhọn 50°:** không còn mặt trần phẳng cần bắc cầu hay cần support bên trong
-    rãnh. Tường quanh rãnh mỏng nhất là 1,18 mm.
-  - **Ray có sống mái khớp với trần rãnh** (mặt cắt ray hình ngũ giác, cao tổng 3,2 mm): khi lắp vào, ray
-    lấp kín phần mái tam giác, chân không còn khoảng rỗng. Chỉ chừa khe trượt khoảng 0,3 mm (vuông góc
-    với mái) để lắp vào trơn tay; khoảng khí trong rãnh giảm 61%. Sống mái hướng lên trên nên đế vẫn in
-    không cần support.
+  - **Rãnh giữ đúng hình thang ngược như cũ**, trần phẳng, ray đỉnh phẳng (đã thử trần mái nhọn và ray
+    có sống mái ở v5.6/v5.6.1, nhưng giữ lại kiểu cũ cho gọn). Trần rãnh in dạng **bắc cầu ngắn khoảng
+    4,4 mm**, phía trên ray chừa sẵn 0,3 mm cho cầu võng nhẹ. Hai bé đặt sẵn tuỳ chọn **"Don't support
+    bridges"** để máy không nhét support vào trong rãnh.
   - **Tấm lót in (`Tam_lot_in`, bỏ sau khi in):** tấm mỏng 0,52 mm bao quanh hai bàn chân (và hai đầu
     dây đèn của Dudu). Tấm cách chân 0,5 mm, nối với chân bằng các **cầu bẻ nhỏ 0,6 mm**. Tấm giúp bám
     bàn in tốt hơn brim mà không dính vào miệng rãnh đuôi én. **Brim đã tắt.**
@@ -54,14 +52,14 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
     cần support.
   - **Lưới:** toàn bộ 34 part đều kín nước (watertight, manifold). Đã giảm số tam giác từ 5,0 triệu
     xuống 2,2 triệu với sai lệch ≤ 0,016 mm (nhỏ hơn rất nhiều so với lớp in 0,16 mm). File nhẹ còn 29 MB.
-  - Xoá các vệt màu vụn 1 lớp ở mép giày Bubu. Có thêm ảnh xem trước cho từng bàn in trong Bambu Studio.
+  - Xoá các vệt màu vụn 1 lớp ở mép giày Bubu (đường viền giày được cắt phẳng ở 3,1 mm). Có thêm ảnh xem trước cho từng bàn in trong Bambu Studio.
 - **Bàn in 1 = Bubu + 2 đế đen** (`De_Bubu`, `De_Dudu`), **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để
   đổi cuộn đã đặt sẵn ở đúng lớp.
 - Hai bé in **đứng trên hai bàn chân**, trên tấm lót in. Chiều cao khi lắp lên đế: Bubu khoảng
   80,8 mm, Dudu khoảng 74,4 mm.
 - Cài đặt riêng đã lưu trong từng object (Bambu Studio tự áp dụng):
-  - **Hai bé:** lớp 0,16 mm, 3 vòng tường, infill 15 %, support **tree (auto)** với góc 30°, seam ở
-    sau lưng, không brim.
+  - **Hai bé:** lớp 0,16 mm, 3 vòng tường, infill 15 %, support **tree (auto)** với góc 30°, không
+    support dưới cầu (bridge), seam ở sau lưng, không brim.
   - **Đế:** lớp 0,16 mm, 3 vòng tường, infill 20 %, không support, không brim.
 
 ## 1. Danh sách filament trong project (theo thứ tự)
@@ -154,6 +152,9 @@ dáng đầu (thành hình phễu) và lem màu nâu/trắng xuống cổ áo. V
 ## 5. Lắp và tháo đế
 
 Ray trên đế có đầu hẹp ở phía trước (phía mặt bé) và đầu rộng ở phía sau.
+
+Sau khi in, nhìn vào miệng rãnh ở gót giày: nếu trần cầu có sợi nhựa võng xuống, dùng dao gọt nhẹ cho phẳng
+rồi mới lắp.
 
 1. Xoay bé **cùng hướng với đế**: mặt bé quay về phía đầu hẹp của ray.
 2. Đặt bé lên đế **lệch về phía trước (phía mặt) khoảng 10 mm (Bubu) / 7 mm (Dudu)**, sao cho gót giày nằm

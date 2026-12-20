@@ -11,8 +11,9 @@
 #   The taper half angle (atan RATE ~ 3.4 deg) is below the PLA friction angle, so the wedge holds by itself
 #   and the undercut flanks pull the soles down onto the base.
 # - The base is wide (dia 43 mm) and centred under the figure's centre of mass.
-# Printability: rail flanks lean 25 deg from vertical (no support); the channel roof gets a 50 deg gable in fix56.py (roof step) above
-# 0.3 mm head-room, so it needs no bridge; the channel mouth is chamfered against elephant's foot.
+# Printability: rail flanks lean 25 deg from vertical (no support); the channel ceiling is a flat ~4.4 mm bridge with
+# 0.3 mm head-room for sag (the figures set 'don't support bridges' so no support is put inside the channel);
+# the channel mouth is chamfered against elephant's foot. (Optional gable roof / rail ridge: fix56.py roof/ridge, off.)
 import numpy as np, manifold3d as mf
 from shapely.geometry import Polygon, LineString
 from shapely.ops import polylabel
@@ -110,7 +111,7 @@ def cut_body(V, T, paint, foot_paint, CUT=CUT):
 
 PEAK_ANG = 50.0                         # channel gable pitch (fix56.py roof step); the rail ridge copies it
 GAP_R = 0.50                            # vertical gap ridge -> roof (about 0.3 mm measured square to the roof; room for roof droop)
-def make_base(feet, cx, cy, extra=0.0, peak=True):
+def make_base(feet, cx, cy, extra=0.0, peak=False):
     """base centred at (cx, cy) in figure coordinates (feet given in figure coordinates, sole at z=0).
     extra: grow the rails' half width (tolerance studies only)
     peak: give each rail a 50 deg ridge that fills the channel's gable roof (leaves ~0.25 mm clearance),
