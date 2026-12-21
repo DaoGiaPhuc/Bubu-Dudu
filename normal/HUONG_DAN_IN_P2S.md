@@ -68,6 +68,11 @@ File `bubu_dudu_keychain.3mf` là project của **Bambu Studio**:
   - **Đỉnh băng đô Dudu:** chóp băng đô chỉ nhô lên đúng 1 lớp với tiết diện khoảng 0,08 mm². Chóp này được cắt
     phẳng xuống lớp dưới (bỏ 0,07 mm³, mắt thường không thấy), để máy không phải đổi sang xanh chỉ để in một
     chấm vụn (`tools/toptrim.py`). Bớt 1 lần đổi màu.
+  - **Khoá thắt lưng Bubu kín khung:** trước đó thắt lưng đen hơi phồng ra trước, đè lên thanh phải và thanh
+    trên của khoá vàng, nên nhìn thẳng khoá bị hở như chữ C. Phần thắt lưng nhô ra trước mặt phẳng giữa của khoá
+    được cắt bỏ (1,2 mm³, thắt lưng vẫn kín nước), nay khoá là **một khung chữ nhật kín** giống Dudu
+    (`tools/fix_buckle.py`). Chỉ part `That_lung` của Bubu thay đổi, lịch dừng đổi cuộn giữ nguyên.
+    Ảnh so sánh: `preview/khoa_bubu_truoc_sau.png`.
 - **Bàn in 1 = Bubu + 2 đế đen** (`De_Bubu`, `De_Dudu`), **Bàn in 2 = Dudu**. Lệnh dừng (Pause) để
   đổi cuộn đã đặt sẵn ở đúng lớp.
 - Hai bé in **đứng trên hai bàn chân**, trên tấm lót in. Chiều cao khi lắp lên đế: Bubu khoảng
