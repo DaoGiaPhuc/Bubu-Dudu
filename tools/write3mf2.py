@@ -54,7 +54,7 @@ for oid,name,path,comps,plate,px,py in main_objs:
     ms+='  </object>\n'
 for pl in sorted({m[4] for m in main_objs}):
     on=[m for m in main_objs if m[4]==pl]
-    ms+=f'  <plate>\n    <metadata key="plater_id" value="{pl}"/>\n    <metadata key="plater_name" value="{on[0][1]}"/>\n    <metadata key="locked" value="false"/>\n    <metadata key="thumbnail_file" value="Metadata/plate_{pl}.png"/>\n'
+    ms+=f'  <plate>\n    <metadata key="plater_id" value="{pl}"/>\n    <metadata key="plater_name" value="{D.get("PLATE_NAMES",{}).get(pl,on[0][1])}"/>\n    <metadata key="locked" value="false"/>\n    <metadata key="thumbnail_file" value="Metadata/plate_{pl}.png"/>\n'
     for oid,name,path,comps,plate,px,py in on:
         ms+=f'    <model_instance>\n      <metadata key="object_id" value="{oid}"/>\n      <metadata key="instance_id" value="0"/>\n      <metadata key="identify_id" value="{100+oid}"/>\n    </model_instance>\n'
     ms+='  </plate>\n'
@@ -63,8 +63,8 @@ z.writestr('Metadata/model_settings.config',ms)
 # pauses
 def lay(zv,ext,col,msg): return f'<layer top_z="{zv}" type="1" extruder="{ext}" color="{col}" extra="{msg}" gcode="M400 U1"/>\n'
 cg='<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n'
-for pl in (1,2):
-    if pl==2: cg+='<mode value="MultiExtruder"/>\n</plate>\n<plate>\n<plate_info id="2"/>\n'
+for i_,pl in enumerate(sorted(D['PAUSES'])):
+    if i_>0: cg+=f'<mode value="MultiExtruder"/>\n</plate>\n<plate>\n<plate_info id="{pl}"/>\n'
     for zv,swaps,msg in D['PAUSES'][pl]:
         e=list(swaps.values())[-1]; cg+=lay(zv,e,FIL[e-1][1],msg)
 cg+='<mode value="MultiExtruder"/>\n</plate>\n</custom_gcodes_per_layer>\n'
