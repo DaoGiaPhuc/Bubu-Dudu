@@ -37,6 +37,14 @@ for p in dud:
     out.append(q)
 OBJ={o[0]:o for o in D['objects']}
 bub=[remap('Bubu',p) for p in OBJ['Bubu'][1]]
+# Bubu's belt bulges in front of the buckle's right and top bars (frame looked open like a "C"): trim it behind the buckle mid-plane
+kb=[p for p in bub if p['name'].startswith('Khoa_that_lung')][0]['V']
+for p in bub:
+    if p['name'].startswith('That_lung'):
+        ymid=(kb[:,1].min()+kb[:,1].max())/2
+        cut=mf.Manifold.cube((float(np.ptp(kb[:,0])+0.1),float(ymid+60),float(np.ptp(kb[:,2])+0.1))).translate((float(kb[:,0].min()-0.05),-60.0,float(kb[:,2].min()-0.05)))
+        m0=M(p['V'],p['T']); m=m0-cut; p['V'],p['T']=mesh(m); p['paint']=None
+        print('Bubu belt trimmed %.2f mm3'%(m0.volume()-m.volume()))
 for p in bub:   # hidden core under the right ear: black (fixes the 1-layer blue dot on the ear tip)
     if p['name'].startswith('Bubu_than_trong_ao z85.80'): p['ext']=3; p['name']='Bubu_than_trong_ao z85.80-86.60 (den, bi che - trung mau tai)'
 dud=[remap('Dudu',p) for p in out]

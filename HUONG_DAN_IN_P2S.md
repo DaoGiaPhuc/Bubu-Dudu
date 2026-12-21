@@ -162,6 +162,11 @@ Nhựa lấy từ từng cuộn (đã gồm nhựa xả):
 - Sửa thêm so với nhánh `big`: ở đỉnh tai đen bên phải của Bubu có **một chấm xanh 1 lớp**.
   - Nguyên nhân: lõi thân trong mũ ở Z 85,80–86,60 được in xanh và lộ ra đúng chỗ tai.
   - Đã đổi đoạn lõi đó sang **đen**, trùng màu tai. Ảnh: `preview/bubu_cu_tai.png`.
+- Sửa khoá thắt lưng Bubu: thắt lưng đen phồng ra trước, đè mất cạnh phải và một phần cạnh trên của khung khoá,
+  làm khoá trông hở như chữ C.
+  - Đã gọt phần thắt lưng nằm trước khoá (3,9 mm³). Khung khoá giờ kín 4 cạnh như Dudu.
+  - Ảnh trước/sau (mô phỏng từ G-code): `preview/khoa_bubu_truoc_sau.png`.
+  - Số lần đổi màu và lượng nhựa không đổi.
 - Đã bỏ khỏi Dudu:
   - dây đèn và các bóng đèn;
   - mấu chân dây đèn trên tấm lót;
