@@ -1,122 +1,116 @@
-# Bubu & Dudu – BẢN TO ×1,5 – bản TIẾT KIỆM 4 màu (nhánh `save`)
+# Bubu & Dudu – BẢN TO ×1,5 – bản TIẾT KIỆM, 2 file 4 màu (nhánh `save`)
 
-> **Nhánh `save`** = nhánh `big` (thiết kế, kích thước, đế tháo lắp giữ nguyên), với 3 thay đổi:
+> **Nhánh `save`** = nhánh `big` (thiết kế, kích thước, đế tháo lắp giữ nguyên), với các thay đổi:
 > 1. **Bỏ dây đèn** của Dudu.
-> 2. Chỉ dùng **4 cuộn đang có trong máy**: 1 Trắng (kem), 2 Xanh dương, 3 Đen, 4 Vàng (Generic PETG).
->    Những phần trước đây cần màu khác (nâu, nâu đậm, hồng, cam) **in trắng rồi tô tay**.
-> 3. **Không còn lệnh dừng thay cuộn**, và **2 bé + 2 đế in chung 1 bàn**.
+> 2. **Tách 2 file, in 2 lần.** Mỗi file đúng 4 màu, khay 1–3 giữ nguyên, chỉ đổi cuộn ở khay 4:
+>    - Bubu: Trắng, Xanh, Đen, **Hồng**;
+>    - Dudu: Trắng, Xanh, Đen, **Nâu**.
+> 3. **Không có lệnh dừng thay cuộn** trong lúc in.
+> 4. Chỉ vài chi tiết nhỏ cần tô tay: khoá thắt lưng Bubu (vàng), má Dudu (cam), và nếu thích thì gạc, lòng tai
+>    Dudu (nâu đậm).
 >
 > Muốn bản đủ 9 màu thì dùng nhánh `big` (bản to) hoặc `main` (bản móc khoá nhỏ).
 
-Thành phẩm: **`bubu_dudu_keychain.3mf`** (project Bambu Studio, 1 bàn in).
+| File | Nội dung | Khay 1 | Khay 2 | Khay 3 | Khay 4 |
+|---|---|---|---|---|---|
+| **`1_Bubu_trang-xanh-den-hong.3mf`** | Bubu + đế Bubu | Trắng | Xanh | Đen | **Hồng** |
+| **`2_Dudu_trang-xanh-den-nau.3mf`** | Dudu + đế Dudu | Trắng | Xanh | Đen | **Nâu** |
+
 Hướng dẫn chi tiết, kể cả cách tô màu: **[`HUONG_DAN_IN_P2S.md`](HUONG_DAN_IN_P2S.md)**.
 
-![Bàn in](preview/anh_ban_in.png)
+![2 bàn in](preview/anh_ban_in.png)
 
 | Bubu khi in xong (mọi góc) | Dudu khi in xong (mọi góc) |
 |---|---|
 | ![Bubu](preview/sheet_bubu_goc.png) | ![Dudu](preview/sheet_dudu_goc.png) |
 
-| Bubu sau khi tô (màu đích) | Dudu sau khi tô (màu đích, ảnh cũ còn dây đèn) |
-|---|---|
-| ![Bubu màu đích](preview/mau_to_bubu.png) | ![Dudu màu đích](preview/mau_to_dudu.png) |
+## Chỗ cần tô tay
 
-## Bảng màu và chỗ cần tô
+| Bé | Chỗ | Màu | |
+|---|---|---|---|
+| Bubu | Khoá thắt lưng (in trắng) | Vàng `#F2C12E` | nên tô |
+| Dudu | Má (in nâu cùng mặt) | Cam `#E9A450` | nên tô |
+| Dudu | Gạc, lòng tai | Nâu đậm `#6B4226` | tuỳ thích |
+| Dudu | Khoá thắt lưng (in nâu, giống khoá đồng) | Đồng / vàng đồng | tuỳ thích |
 
-| Khay AMS | Màu | In ra những phần |
-|---|---|---|
-| 1 | Trắng / kem | Thân Bubu, cổ áo, viền lông, nút, gấu áo, cổ tay áo, **và mọi phần sẽ tô tay** |
-| 2 | Xanh dương | Áo, mũ Bubu, băng đô Dudu |
-| 3 | Đen | Mắt, miệng, tai Bubu, chân Bubu, thắt lưng, móc treo, 2 đế |
-| 4 | Vàng | Khoá thắt lưng Bubu |
-
-| Bé | Tô tay | Màu |
-|---|---|---|
-| Dudu | Toàn bộ da (đầu, mặt trừ mắt/miệng, tai, tay, chân) | Nâu sáng `#C37E5A` |
-| Dudu | Gạc, lòng tai | Nâu đậm `#6B4226` |
-| Dudu | Má | Cam `#E9A450` |
-| Dudu | Khoá thắt lưng | Nâu sáng hoặc đồng |
-| Bubu | Má, lưỡi | Hồng `#F4B1A7` |
-
-Cách tô PETG cho bền (rửa, nhám 400–600, lót, acrylic, phủ bóng): xem mục 5 của hướng dẫn.
+Ảnh màu đích: `preview/mau_to_*.png` (bản đủ màu; Dudu trong ảnh còn dây đèn).
+Cách tô PETG cho bền (nhám nhẹ, lót, acrylic, phủ bóng): xem mục 5 của hướng dẫn.
 
 ## Những điểm BẮT BUỘC chú ý khi in
 
-1. Mở bằng **Bambu Studio** bản mới. Chọn:
-   - máy **Bambu Lab P2S 0.4 nozzle**;
-   - profile **0.16mm High Quality @BBL P2S**;
-   - 4 filament theo đúng thứ tự Trắng, Xanh, Đen, Vàng (đúng như máy đang có).
-2. Gán **F1 → khay 1, F2 → khay 2, F3 → khay 3, F4 → khay 4**.
-3. **Không** dùng "Split to objects", **không** bật brim, **không** tắt support. Cài đặt riêng của từng object
-   đã lưu sẵn (support tree, 3 vòng tường, infill 15 % / đế 20 %, seam sau lưng).
+1. Mở bằng **Bambu Studio** bản mới. Chọn máy **Bambu Lab P2S 0.4 nozzle** và profile
+   **0.16mm High Quality @BBL P2S**.
+2. Gán **F1 → khay 1, F2 → khay 2, F3 → khay 3, F4 → khay 4**. Khay 4 là **Hồng** khi in Bubu, **Nâu** khi in Dudu.
+3. **Không** dùng "Split to objects", **không** bật brim, **không** tắt support. Cài đặt riêng từng object đã
+   lưu sẵn:
+   - support tree;
+   - 3 vòng tường;
+   - infill 15 % (đế 20 %);
+   - seam sau lưng.
 4. **Không xoá các part `..._trong_ao (bi che)`.** Đó là lõi thân nằm trong áo, in bằng màu áo để bớt đổi màu.
 5. Bàn in sạch (lau cồn). Với PETG trên tấm PEI trơn, bôi một lớp keo mỏng.
-6. Cuộn **Trắng cần còn ít nhất khoảng 450 g** (phần lớn nhựa xả rơi vào cuộn trắng). Nếu không đủ, in riêng
-   từng bé (mục 3 của hướng dẫn).
-7. Sau khi in:
+6. Sau khi in:
    - bẻ tấm lót mỏng quanh chân;
    - gỡ support (không chạm lên mặt);
-   - **tô màu**;
+   - tô vài chi tiết;
    - lắp đế: đặt lệch về phía mặt rồi đẩy lùi về sau tới khi chặt tay.
 
 ## Thông số
 
-Đo bằng cách cắt lớp thật (PrusaSlicer, nạp **đúng bảng lượng xả của Bambu**, infill 15 % gyroid,
-support tree, tháp lau). Bambu Studio xả vào máng thay vì tháp, nên số thật có thể lệch **±15–25 %**.
-Số thời gian tính theo mô hình P2S (`tools/timeest.py`): 45–70 giây mỗi lần đổi màu. **Số chính xác: xem
-Bambu Studio sau khi Slice.**
+### Cách đo
 
-### Bản này (save, 4 màu, không dây đèn)
+- Cắt lớp thật bằng PrusaSlicer, nạp **đúng bảng lượng xả của Bambu**, infill 15 % gyroid, support tree, tháp
+  lau.
+- Bambu Studio xả vào máng thay vì tháp, nên số thật có thể lệch **±15–25 %**.
+- Thời gian là ước lượng theo mô hình P2S: thời gian chạy đầu in, cộng 45–70 giây cho mỗi lần đổi màu.
+- **Số chính xác: xem Bambu Studio sau khi Slice.**
 
-| Cách in | Lớp | Số lần đổi màu | Nhựa xả | Support | Thành phẩm | Tổng nhựa | Thời gian |
+### Bản này (2 file, 4 màu mỗi file, không dây đèn)
+
+| File | Lớp | Số lần đổi màu | Nhựa xả | Support | Thành phẩm | Tổng nhựa | Thời gian |
 |---|---|---|---|---|---|---|---|
-| **1 bàn: 2 bé + 2 đế (mặc định)** | **0,16** | **798** | **402 g** | 24 g | 160 g | **586 g** | **khoảng 19–25 h** |
-| **1 bàn: 2 bé + 2 đế** | **0,24** | **534** | **262 g** | 25 g | 165 g | **454 g** | **khoảng 13–17 h** |
-| 2 bàn riêng (Bubu + 2 đế / Dudu) | 0,16 | 591 + 420 = 1.011 | 297 + 222 = 519 g | 24 g | 160 g | 704 g | khoảng 12,5–17 h + 9–12 h |
-| 2 bàn riêng | 0,24 | 397 + 277 = 674 | 196 + 145 = 341 g | 26 g | 167 g | 533 g | khoảng 8,5–11,5 h + 6–8 h |
+| Bubu + đế | **0,16** | 642 | 305 g | 14 g | 92 g | 411 g | khoảng 13–18 h |
+| Dudu + đế | **0,16** | 486 | 227 g | 11 g | 70 g | 308 g | khoảng 10–13,5 h |
+| **Cả bộ** | **0,16** | **1.128** | **532 g** | 25 g | 162 g | **719 g** | **khoảng 23–31,5 h** |
+| Bubu + đế | 0,24 | 430 | 199 g | 15 g | 95 g | 308 g | khoảng 9–12 h |
+| Dudu + đế | 0,24 | 326 | 150 g | 11 g | 74 g | 235 g | khoảng 7–9,5 h |
+| **Cả bộ** | **0,24** | **756** | **349 g** | 26 g | 169 g | **543 g** | **khoảng 16–21,5 h** |
 
-Riêng từng bé (lớp 0,16 mm, không tính đế):
+Nhựa lấy ra từ từng cuộn, đã gồm nhựa xả:
 
-| | Số lần đổi màu | Nhựa xả | Support | Thành phẩm |
+| Lớp | Lần in | Trắng | Xanh | Đen | Khay 4 |
+|---|---|---|---|---|---|
+| 0,16 | Bubu | 241 g | 100 g | 56 g | Hồng 14 g |
+| 0,16 | Dudu | 49 g | 66 g | 44 g | Nâu 149 g |
+| 0,24 | Bubu | 176 g | 75 g | 48 g | Hồng 11 g |
+| 0,24 | Dudu | 35 g | 47 g | 37 g | Nâu 116 g |
+
+### So sánh các phương án (cả bộ, lớp 0,16 mm, đo cùng cách)
+
+| Phương án | Số lần đổi màu | Nhựa xả | Thời gian | Dừng thay cuộn | Tô tay |
+|---|---|---|---|---|---|
+| `big`: 9 màu, có dây đèn, 2 bàn | 1.479 | 655 g | khoảng 28–38 h | 6 lần | không |
+| **`save` hiện tại: 2 file, 4 màu mỗi file** | **1.128** | **532 g (-19 %)** | **khoảng 23–31,5 h** | **không** | **vài chi tiết nhỏ** |
+| `save` hiện tại, lớp 0,24 | 756 | 349 g (-47 %) | khoảng 16–21,5 h | không | vài chi tiết nhỏ |
+| `save` bản trước: 1 bàn, in trắng toàn bộ phần nâu/hồng | 798 | 402 g (-39 %) | khoảng 19–25 h | không | tô gần hết Dudu |
+
+Bản trước (in trắng toàn bộ phần nâu/hồng) xả ít hơn khoảng 130 g. Nhưng khi đó phải tô **toàn bộ da Dudu**
+và tô sát quanh mắt, miệng, rất khó đẹp. Bản này đổi khoảng 130 g nhựa xả lấy màu in sẵn sạch và đều.
+
+**Màu khoá thắt lưng** được chọn theo số lần đổi màu đo thực tế:
+
+| Bé | In trắng | In hồng | In nâu | Chọn |
 |---|---|---|---|---|
-| Bubu | 575 | 289 g | 14 g | 79 g |
-| Dudu | 420 | 222 g | 11 g | 60 g |
-| 2 đế đen (in 1 màu) | 0 | 0 | 0 | 21–25 g |
+| Bubu | 642 lần | 683 lần (+15 g xả) | – | **trắng**, tô vàng sau |
+| Dudu | 519 lần (+20 g xả) | – | 486 lần | **nâu**, giống khoá đồng |
 
-Nhựa lấy ra từ từng cuộn, đã gồm nhựa xả (1 bàn):
-
-| Lớp | Trắng | Xanh | Đen | Vàng |
-|---|---|---|---|---|
-| 0,16 mm | 378 g | 113 g | 81 g | 14 g |
-| 0,24 mm | 284 g | 87 g | 73 g | 11 g |
-
-### So với nhánh `big` (9 màu, có dây đèn), lớp 0,16 mm, đo cùng cách
-
-| | `big` | `save` | Giảm |
-|---|---|---|---|
-| Bubu: số lần đổi màu / nhựa xả | 668 / 317 g | 575 / 289 g | -14 % / -9 % |
-| Dudu: số lần đổi màu / nhựa xả | 811 / 338 g | 420 / 222 g | -48 % / -34 % |
-| Cả bộ: nhựa xả | 655 g (2 bàn) | **402 g** (1 bàn) | **-39 %** |
-| Cả bộ: nhựa xả, nếu in lớp 0,24 | – | **262 g** | **-60 %** |
-| Thời gian cả bộ | khoảng 28–38 h, 6 lần dừng thay cuộn | **khoảng 19–25 h, không dừng** | khoảng -9 đến -13 h |
-
-**Vì sao Bubu giảm ít:**
-- Bubu vốn đã gần như chỉ có trắng, xanh, đen, vàng; bản này chỉ bỏ màu hồng ở má và lưỡi.
-- Phần lớn số lần đổi màu của Bubu nằm ở mặt (đen trên trắng), áo (xanh, trắng) và thắt lưng (đen, vàng).
-  Những chỗ đó vẫn phải in đúng màu.
-
-**Vì sao Dudu giảm gần một nửa:**
-- Dây đèn (xanh lá, vàng, trắng) đã bỏ.
-- Thân nâu, gạc nâu đậm và má cam giờ in trắng, cùng màu với cổ áo và viền lông.
-
-**Vẫn còn nhiều nhựa xả** (khoảng 2,5 lần nhựa thành phẩm ở lớp 0,16, khoảng 1,6 lần ở lớp 0,24). Lý do:
+**Vẫn còn nhiều nhựa xả** (khoảng 3,3 lần nhựa thành phẩm ở lớp 0,16, khoảng 2 lần ở lớp 0,24). Lý do:
 - mắt, miệng, áo, thắt lưng vẫn cần 3–4 màu trên cùng một lớp;
 - mỗi lần đổi sang trắng sau màu đen hay xanh phải xả nhiều để trắng không bị ám.
 
-Muốn giảm tiếp mà không phải dán ghép:
+Muốn giảm tiếp:
 - **in lớp 0,24 mm** (giảm khoảng 1/3 nhựa xả và thời gian; sọc lớp rõ hơn);
-- hạ hệ số xả trong *Flushing volumes* xuống khoảng 0,8, sau khi in thử một mẩu (trắng in sau đen có thể hơi
-  ám).
+- hạ hệ số xả trong *Flushing volumes* xuống khoảng 0,8, sau khi in thử một mẩu.
 
 ## Kích thước (giữ nguyên bản `big`)
 
@@ -132,27 +126,30 @@ Dudu bỏ dây đèn nên bề rộng nhất chỉ còn khoảng 6,5 cm.
 
 ## Tin nhắn gửi chị (copy là dùng được)
 
-> Chị ơi, em làm lại file Bubu & Dudu bản to cho đúng 4 cuộn đang có trong máy (1 Trắng, 2 Xanh, 3 Đen,
-> 4 Vàng) 🎄
-> Chị đọc `README.md` rồi `HUONG_DAN_IN_P2S.md` ở nhánh `save`. File in là `bubu_dudu_keychain.3mf`, mở
-> bằng Bambu Studio, chọn P2S 0.4, profile 0.16mm High Quality, gán F1–F4 vào khay 1–4.
-> Bản này đã bỏ dây đèn, không phải dừng thay cuộn, 2 bé + 2 đế in chung 1 bàn, khoảng 19–25 tiếng (nếu
-> chuyển lớp 0,24 thì khoảng 13–17 tiếng, tốn ít nhựa hơn). Cuộn trắng cần còn khoảng 450 g.
-> Mấy chỗ màu nâu, hồng, cam máy in trắng, chị tô acrylic sau giúp em nha (chỗ nào tô gì em ghi trong mục 5
-> của file hướng dẫn, có ảnh màu mẫu). Cảm ơn chị nhiều ❤️
+> Chị ơi, em làm lại file Bubu & Dudu bản to, tách thành 2 file in 2 lần cho đỡ xả nhựa 🎄
+> Chị đọc `README.md` rồi `HUONG_DAN_IN_P2S.md` ở nhánh `save` nha.
+> - Lần 1 in `1_Bubu_trang-xanh-den-hong.3mf`: khay 1 Trắng, 2 Xanh, 3 Đen, 4 **Hồng**.
+> - Lần 2 in `2_Dudu_trang-xanh-den-nau.3mf`: giữ nguyên khay 1–3, khay 4 đổi sang **Nâu**.
+>
+> Mở bằng Bambu Studio, chọn P2S 0.4, profile 0.16mm High Quality, gán F1–F4 vào khay 1–4. Không phải dừng
+> thay cuộn giữa chừng. Bubu khoảng 13–18 tiếng, Dudu khoảng 10–13,5 tiếng (nếu chuyển lớp 0,24 thì nhanh hơn
+> khoảng 1/3 và đỡ tốn nhựa). Dây đèn em bỏ rồi.
+> In xong chỉ cần tô vàng khoá thắt lưng Bubu và tô cam má Dudu (gạc tô nâu đậm nếu thích). Cách tô em ghi ở
+> mục 5 file hướng dẫn. Cảm ơn chị nhiều ❤️
 
 ## Thư mục
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `bubu_dudu_keychain.3mf` | File in (1 bàn, 4 filament, không lệnh dừng) |
+| `1_Bubu_trang-xanh-den-hong.3mf` | File in lần 1: Bubu + đế (4 filament, không lệnh dừng) |
+| `2_Dudu_trang-xanh-den-nau.3mf` | File in lần 2: Dudu + đế (4 filament, không lệnh dừng) |
 | `HUONG_DAN_IN_P2S.md` | Hướng dẫn in, gán khay, tô màu, lắp đế |
 | `preview/` | Các nhóm ảnh: |
-| | • bản in thật (in trắng, chưa tô) theo mọi góc: `*_front/left/right/back/f34L/f34R/b34/top`, `sheet_*_goc`; |
+| | • bản in theo mọi góc: `*_front/left/right/back/f34L/f34R/b34/top`, `sheet_*_goc`; |
 | | • cận cảnh: `*_cu_*`; |
-| | • ảnh bàn in: `anh_ban_in`; |
-| | • màu đích sau khi tô: `mau_to_*`, lấy từ bản đủ màu, còn dây đèn; |
+| | • 2 bàn in: `anh_ban_in`; |
+| | • màu đích sau khi tô: `mau_to_*` (bản đủ màu, còn dây đèn); |
 | | • khoá đế: `sheet_de_thao_lap`; |
 | | • kích thước thật: `kich_thuoc_that*`. |
 | `Ref/` | File gốc dùng để lấy màu và hình |
-| `tools/` | Mã nguồn. Bản này: `save4_build.py` (đổi màu, bỏ dây đèn, xếp 1 bàn) + `write3mf2.py` |
+| `tools/` | Mã nguồn. Bản này: `save5_build.py` (đổi màu, bỏ dây đèn, tách 2 file) + `write3mf2.py` |
